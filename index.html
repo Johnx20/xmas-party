@@ -124,6 +124,10 @@ textarea.in{min-height:70px;resize:vertical}
 .x{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--field);cursor:pointer;font-size:20px;line-height:1}
 @media(max-width:520px){.wl{grid-template-columns:minmax(0,1fr) 44px}.wl .w-n{grid-column:1}}
 .warn{background:light-dark(#fff3d6,#3a2c0b);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.gcard{background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}
+.chk{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-height:44px}
+.chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--red);flex:none}
+.chk small{display:block;font-size:13px;color:var(--mute)}
 .box{border:2px dashed var(--gold);border-radius:14px;padding:16px;margin-top:16px}
 .done ul{list-style:none;padding:0;margin:16px 0 0}
 .done li{padding:10px 0;border-bottom:1px solid var(--line)}
@@ -180,6 +184,7 @@ textarea.in{min-height:70px;resize:vertical}
      <label class="f" for="f-diet">Allergies or diet?<span class="th">แพ้อาหาร / ทานอาหารพิเศษ?</span>
       <input class="in" id="f-diet" maxlength="80" placeholder="e.g. vegetarian, no peanuts"></label>
     </div>
+    <div id="guest-names"></div>
    </div>
    <p class="msg" id="m1" role="alert"></p>
    <div class="nav"><span></span><button class="btn" id="n1" type="button">Next · ต่อไป</button></div>
@@ -197,13 +202,13 @@ textarea.in{min-height:70px;resize:vertical}
      <div class="q">Your wishlist<span class="th">รายการของที่อยากได้</span></div>
      <p class="note">Drop Lazada, Shopee or any links, or just write an idea. It helps your Santa pick something you'll love.<span class="th">แปะลิงก์ Lazada, Shopee หรือเว็บไหนก็ได้ หรือพิมพ์ไอเดียก็ได้ ช่วยให้ซานต้าเลือกของที่คุณชอบ</span></p>
      <div id="wish"></div>
-     <button class="link" id="w-add" type="button">+ Add another · เพิ่มอีก</button>
     </div>
    </div>
    <div class="box" id="santa-closed" hidden>
     <b>Secret Santa sign-ups are closed.</b><span class="th">ปิดรับสมัครซีเคร็ทซานต้าแล้ว</span>
     <div id="santa-closed-me" class="note"></div>
    </div>
+   <div id="guest-santa"></div>
    <div id="reveal-2"></div>
    <p class="msg" id="m2" role="alert"></p>
    <div class="nav"><button class="btn ghost" data-back="1" type="button">Back · ย้อนกลับ</button><button class="btn" id="n2" type="button">Next · ต่อไป</button></div>
@@ -345,9 +350,10 @@ const DEADLINE=Date.parse('2026-12-18T18:00:00+07:00');
 const DATES=[{d:25,en:'Fri 25 Dec',th:'ศ. 25 ธ.ค.'},{d:26,en:'Sat 26 Dec',th:'ส. 26 ธ.ค.'},{d:27,en:'Sun 27 Dec',th:'อา. 27 ธ.ค.'}];
 const CATS=[{k:'main',en:'Mains',th:'อาหารจานหลัก'},{k:'side',en:'Sides & salads',th:'กับข้าว / สลัด'},{k:'snack',en:'Snacks',th:'ของว่าง'},{k:'dessert',en:'Desserts',th:'ของหวาน'},{k:'drinks',en:'Drinks',th:'เครื่องดื่ม'}];
 const GO={yes:['Coming','มา'],maybe:['Maybe','อาจจะมา'],no:["Can't",'ไม่มา']};
-const blank=()=>({name:'',going:'yes',dates:[26],plus:0,diet:'',santa:null,wish:[{u:'',n:''}],pot:'',cat:'main',dish:'',done:false});
+const blank=()=>({name:'',going:'yes',dates:[26],plus:0,diet:'',santa:null,wish:[{u:'',n:''}],guests:[],pot:'',cat:'main',dish:'',done:false});
+const newGuest=()=>({name:'',santa:false,wish:[{u:'',n:''}]});
 let phone='',pin='',mine=null,showGift=false;
-let people=[],cfg={},match=null,step=0,d=blank();
+let people=[],cfg={},matches=[],step=0,d=blank();
 const closed=()=>Date.now()>=DEADLINE;
 const coming=()=>people.filter(p=>p.name&&p.going!=='no');
 const isMe=p=>!!mine&&p.name===mine.name;
@@ -369,6 +375,7 @@ function readForm(){
  d.going=document.querySelector('input[name=going]:checked')?.value||d.going;
  d.dates=DATES.map(x=>x.d).filter(n=>$('dt-'+n).checked);
  d.plus=+$('f-plus').value; d.diet=$('f-diet').value.trim();
+ d.guests=(d.guests||[]).slice(0,d.plus); while(d.guests.length<d.plus) d.guests.push(newGuest());
  const s=document.querySelector('input[name=santa]:checked')?.value; d.santa=s?s==='in':d.santa;
  d.pot=document.querySelector('input[name=pot]:checked')?.value||d.pot;
  d.cat=$('f-cat').value; d.dish=$('f-dish').value.trim();
@@ -383,13 +390,36 @@ function writeForm(){
  $('f-cat').value=d.cat||'main'; $('f-dish').value=d.dish||'';
  drawWish(); toggles();
 }
-function drawWish(){
- if(!d.wish?.length) d.wish=[{u:'',n:''}];
- $('wish').innerHTML=d.wish.map((w,i)=>`<div class="wl"><input class="in w-u" data-i="${i}" id="w-u-${i}" inputmode="url" placeholder="https://lazada.co.th/…" value="${esc(w.u)}" aria-label="Link ${i+1}"><input class="in w-n" data-i="${i}" id="w-n-${i}" placeholder="Size, colour or idea · ไซซ์ สี ไอเดีย" value="${esc(w.n)}" aria-label="Note ${i+1}"><button class="x" type="button" data-rm="${i}" aria-label="Remove">×</button></div>`).join('');
+const listFor=k=>k==='me'?d.wish:d.guests[+k]?.wish;
+function wishRows(k){
+ const L=listFor(k); if(!L)return''; if(!L.length)L.push({u:'',n:''});
+ return L.map((w,i)=>`<div class="wl"><input class="in w-u" data-k="${k}" data-i="${i}" id="w-u-${k}-${i}" inputmode="url" placeholder="https://lazada.co.th/…" value="${esc(w.u)}" aria-label="Link ${i+1}"><input class="in w-n" data-k="${k}" data-i="${i}" id="w-n-${k}-${i}" placeholder="Size, colour or idea · ไซซ์ สี ไอเดีย" value="${esc(w.n)}" aria-label="Note ${i+1}"><button class="x" type="button" data-k="${k}" data-rm="${i}" aria-label="Remove">×</button></div>`).join('')
+  +`<button class="link w-add" type="button" data-k="${k}">+ Add another · เพิ่มอีก</button>`;
 }
-$('wish').addEventListener('input',e=>{const i=+e.target.dataset.i;if(!d.wish[i])return;if(e.target.classList.contains('w-u'))d.wish[i].u=e.target.value.trim();else d.wish[i].n=e.target.value.trim()});
-$('wish').addEventListener('click',e=>{const i=e.target.dataset.rm;if(i==null)return;d.wish.splice(+i,1);drawWish()});
-$('w-add').onclick=()=>{if(d.wish.length>=6)return;d.wish.push({u:'',n:''});drawWish();$('w-u-'+(d.wish.length-1)).focus()};
+function drawWish(){ $('wish').innerHTML=wishRows('me'); drawGuests(); }
+function drawGuests(){
+ const shut=closed(), no=d.going==='no', many=d.guests.length>1;
+ $('guest-names').innerHTML=no?'':d.guests.map((g,i)=>`<label class="f" for="g-name-${i}">Name of your +1${many?' #'+(i+1):''}<span class="th">ชื่อผู้ติดตาม${many?'คนที่ '+(i+1):''}</span><input class="in g-name" data-i="${i}" id="g-name-${i}" maxlength="40" placeholder="Their name · ชื่อ" value="${esc(g.name)}"></label>`).join('');
+ $('guest-santa').innerHTML=(no||!d.guests.length)?'':`<div class="q">Your +1s in Secret Santa<span class="th">ผู้ติดตามร่วมเล่นซีเคร็ทซานต้า</span></div>`
+  +d.guests.map((g,i)=>`<div class="gcard"><label class="chk" for="gs-${i}"><input type="checkbox" class="g-santa" data-i="${i}" id="gs-${i}"${g.santa?' checked':''}${shut?' disabled':''}><span><b>${esc(g.name||'Your +1')}</b> joins Secret Santa<small>ร่วมเล่นซีเคร็ทซานต้า</small></span></label>${g.santa?`<p class="note">${esc(g.name||'Their')}'s wishlist · รายการที่อยากได้</p>${wishRows(i)}`:''}</div>`).join('')
+  +`<p class="note">You and your +1s are never matched with each other. Their matches show up when you sign in, so pass them on. · คุณกับผู้ติดตามจะไม่ถูกจับคู่กันเอง คู่ของผู้ติดตามจะแสดงตอนคุณเข้าสู่ระบบ ส่งต่อให้เขานะ</p>`;
+}
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.matches('.w-u,.w-n')){const L=listFor(t.dataset.k),w=L&&L[+t.dataset.i];if(w){if(t.classList.contains('w-u'))w.u=t.value.trim();else w.n=t.value.trim()}}
+ else if(t.matches('.g-name')){const g=d.guests[+t.dataset.i];if(g)g.name=t.value}
+});
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-rm],.w-add'); if(!t||!t.dataset.k)return;
+ const k=t.dataset.k, L=listFor(k); if(!L)return;
+ if(t.matches('[data-rm]'))L.splice(+t.dataset.rm,1); else {if(L.length>=6)return;L.push({u:'',n:''})}
+ drawWish(); if(t.matches('.w-add'))$('w-u-'+k+'-'+(L.length-1))?.focus();
+});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.matches('.g-santa')){const g=d.guests[+t.dataset.i];if(g){g.santa=t.checked;if(t.checked&&!g.wish?.length)g.wish=[{u:'',n:''}]}drawGuests();$('gs-'+t.dataset.i)?.focus()}
+ else if(t.id==='f-plus'||t.name==='going'){readForm();drawGuests()}
+});
 
 function toggles(){
  readForm();
@@ -427,6 +457,7 @@ $('cta').onclick=flowTop;
 document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{show(+b.dataset.back);flowTop()});
 
 /* login */
+const fixGuests=g=>(Array.isArray(g)?g:[]).map(x=>({name:x.name||'',santa:!!x.santa,wish:Array.isArray(x.wish)&&x.wish.length?x.wish:[{u:'',n:''}]}));
 async function login(){
  const ph=$('l-phone').value.trim(), p=$('l-pin').value.trim();
  $('m0').textContent='';
@@ -437,7 +468,7 @@ async function login(){
   const r=await rpc('apiLogin',ph,p);
   phone=ph; pin=p; try{localStorage.setItem('xmas_phone',ph)}catch{}
   isHost=!!r.isHost; if(isHost){loadHost()}else{$('host').hidden=true}
-  if(r.isNew){mine=null;match=null;d=blank();if(isHost)d.name='John'}else{mine=r.me;match=r.match||null;d={...blank(),...JSON.parse(JSON.stringify(r.me))}}
+  if(r.isNew){mine=null;matches=[];d=blank();if(isHost)d.name='John'}else{mine=r.me;matches=r.matches||[];d={...blank(),...JSON.parse(JSON.stringify(r.me))};d.guests=fixGuests(d.guests)}
   $('me-t').textContent=(r.isNew?'New RSVP for ':'Signed in as ')+ph+' · ';
   writeForm(); show(mine?.done?4:1); flowTop();
  }catch(e){$('m0').textContent=clean(e)}
@@ -445,14 +476,15 @@ async function login(){
 }
 $('l-go').onclick=login;
 $('l-pin').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
-$('switch').onclick=()=>{isHost=false;H={};$('host').hidden=true;$('pairs').innerHTML='';phone=pin='';mine=null;match=null;showGift=false;d=blank();$('l-pin').value='';writeForm();show(0)};
+$('switch').onclick=()=>{isHost=false;H={};$('host').hidden=true;$('pairs').innerHTML='';phone=pin='';mine=null;matches=[];showGift=false;d=blank();$('l-pin').value='';writeForm();show(0)};
 
 async function save(done){
  readForm();
  const santa=closed()?!!mine?.santa:(d.going!=='no'&&d.santa===true);
  const doc={name:d.name,going:d.going,dates:d.going==='no'?[]:d.dates,plus:d.plus,diet:d.diet,santa,
-  wish:santa?d.wish.filter(w=>w.u||w.n).slice(0,6):[],pot:d.going==='no'?'':d.pot,cat:d.cat,dish:d.pot==='dish'?d.dish:'',done:!!done};
- try{const r=await rpc('apiSave',phone,pin,doc);mine=r.me;match=r.match||null;$('me-t').textContent='Signed in as '+phone+' · ';loadBoard();loadHost();return ''}
+  wish:santa?d.wish.filter(w=>w.u||w.n).slice(0,6):[],pot:d.going==='no'?'':d.pot,cat:d.cat,dish:d.pot==='dish'?d.dish:'',done:!!done,
+  guests:d.going==='no'?[]:d.guests.slice(0,d.plus).map(g=>({name:(g.name||'').trim(),santa:!!g.santa,wish:g.santa?(g.wish||[]).filter(w=>w.u||w.n).slice(0,6):[]}))};
+ try{const r=await rpc('apiSave',phone,pin,doc);mine=r.me;matches=r.matches||[];$('me-t').textContent='Signed in as '+phone+' · ';loadBoard();loadHost();return ''}
  catch(e){return clean(e)}
 }
 async function go(btn,msg,check,next,done){
@@ -463,7 +495,7 @@ async function go(btn,msg,check,next,done){
  if(e){$(msg).textContent=e;return}
  show(next); flowTop();
 }
-$('n1').onclick=()=>go('n1','m1',()=>!d.name?'Please add your name. · กรุณาใส่ชื่อ':d.going!=='no'&&!d.dates.length?'Pick at least one date. · เลือกอย่างน้อยหนึ่งวัน':'',d.going==='no'?4:2,d.going==='no');
+$('n1').onclick=()=>go('n1','m1',()=>!d.name?'Please add your name. · กรุณาใส่ชื่อ':d.going!=='no'&&d.guests.some(g=>!(g.name||'').trim())?"Add your +1's name. · กรุณาใส่ชื่อผู้ติดตาม":d.going!=='no'&&!d.dates.length?'Pick at least one date. · เลือกอย่างน้อยหนึ่งวัน':'',d.going==='no'?4:2,d.going==='no');
 $('n2').onclick=()=>go('n2','m2',()=>!closed()&&d.santa==null?'Choose in or skip. · เลือกเข้าร่วมหรือไม่':'',3);
 $('n3').onclick=()=>go('n3','m3',()=>!d.pot?'Choose a dish or cash. · เลือกเอาอาหารหรือร่วมเงิน':d.pot==='dish'&&!d.dish?'What dish? · เมนูอะไร?':'',4,true);
 
@@ -473,7 +505,10 @@ function summary(){
  const rows=[['RSVP · ตอบรับ',(GO[p.going]||[]).join(' · ')+(p.plus?` (+${p.plus})`:'')]];
  if(p.going!=='no'){
   rows.push(['Dates that work · วันที่สะดวก',(p.dates||[]).map(dateName).join(', ')]);
-  rows.push(['Secret Santa · ซีเคร็ทซานต้า',p.santa?`In, ${(p.wish||[]).length} wishlist item(s) · เข้าร่วม`:'Not joining · ไม่เข้าร่วม']);
+  const gs=(p.guests||[]);
+  if(gs.length) rows.push(['Your +1s · ผู้ติดตาม',gs.map(g=>g.name).join(', ')]);
+  const inS=[p.santa?'You':null,...gs.filter(g=>g.santa).map(g=>g.name)].filter(Boolean);
+  rows.push(['Secret Santa · ซีเคร็ทซานต้า',inS.length?'In: '+inS.join(', ')+' · เข้าร่วม':'Not joining · ไม่เข้าร่วม']);
   rows.push(['Potluck · พ็อตลัค',p.pot==='cash'?'300 THB to the pot · ร่วมเงิน 300 บาท':p.pot==='dish'?`${p.dish} (${c?.en||''})`:'–']);
  }
  if(cfg.date) rows.unshift(['Party · วันงาน',dateName(cfg.date)+(cfg.time?', '+cfg.time:'')+(cfg.venue?', '+cfg.venue:'')]);
@@ -494,11 +529,11 @@ function renderLive(){
  const counts=DATES.map(x=>c.filter(p=>(p.dates||[]).includes(x.d)).length); const max=Math.max(1,c.length);
  $('poll').innerHTML=DATES.map((x,i)=>`<div class="bar${+cfg.date===x.d?' final':''}"><span>${x.en}<span class="th">${x.th}</span></span><i><b style="width:${Math.round(counts[i]/max*100)}%"></b></i><span class="c">${counts[i]}</span></div>`).join('');
  $('final').textContent=cfg.date?`Final date · วันจัดงาน: ${dateName(cfg.date)}${cfg.time?', '+cfg.time:''}${cfg.venue?' · '+cfg.venue:''}`:'Vote is open. The host picks the date soon. · เปิดโหวตอยู่ เจ้าภาพจะสรุปวันเร็วๆ นี้';
- const santaN=list.filter(p=>p.santa).length;
+ const santaN=list.filter(p=>p.going!=='no').reduce((n,p)=>n+(p.santa?1:0)+(p.guests||[]).filter(g=>g.santa).length,0);
  $('stats').innerHTML=`<div><b>${c.filter(p=>p.going==='yes').length}</b>coming · มา</div><div><b>${c.filter(p=>p.going==='maybe').length}</b>maybe · อาจจะ</div><div><b>${heads}</b>heads incl. +1s · รวมผู้ติดตาม</div>`;
  $('ppl').innerHTML=list.length?list.map(p=>{const ct=CATS.find(x=>x.k===p.cat);
   const bring=p.going==='no'?'':p.pot==='cash'?'300 THB':p.pot==='dish'?esc(p.dish)+(ct?' · '+ct.en:''):'';
-  return `<li><span><span class="who">${esc(p.name)}</span>${p.plus?` <span class="pill">+${+p.plus}</span>`:''}${p.santa?'<span class="pill s">Santa</span>':''}${isMe(p)?' <span class="pill">you · คุณ</span>':''}</span><span class="meta">${(GO[p.going]||[''])[0]}${bring?' · '+bring:''}</span></li>`}).join(''):'<li class="meta">No RSVPs yet. Be the first! · ยังไม่มีใครตอบรับ มาเป็นคนแรกกัน</li>';
+  return `<li><span><span class="who">${esc(p.name)}</span>${(p.guests||[]).length?' <span class="meta">+ '+(p.guests||[]).map(g=>esc(g.name)).join(', ')+'</span>':p.plus?` <span class="pill">+${+p.plus}</span>`:''}${(()=>{const n=(p.santa?1:0)+(p.guests||[]).filter(g=>g.santa).length;return n?`<span class="pill s">Santa${n>1?' ×'+n:''}</span>`:''})()}${isMe(p)?' <span class="pill">you · คุณ</span>':''}</span><span class="meta">${(GO[p.going]||[''])[0]}${bring?' · '+bring:''}</span></li>`}).join(''):'<li class="meta">No RSVPs yet. Be the first! · ยังไม่มีใครตอบรับ มาเป็นคนแรกกัน</li>';
  $('cats').innerHTML=CATS.map(ct=>{const ds=c.filter(p=>p.pot==='dish'&&p.cat===ct.k);
   return `<div class="cat"><h3>${ct.en}<span class="th">${ct.th}</span></h3><ul>${ds.length?ds.map(p=>`<li>${esc(p.dish)} <small>· ${esc(p.name)}</small></li>`).join(''):'<li class="empty">Nobody yet · ยังไม่มี</li>'}</ul></div>`}).join('');
  const cash=c.filter(p=>p.pot==='cash').length;
@@ -510,8 +545,12 @@ function renderLive(){
 
 function renderReveal(){
  let html='';
- if(match&&phone){
-  html=`<div class="reveal"><div>Your Secret Santa match · คนที่คุณต้องซื้อของขวัญให้</div>`+(showGift?`<h3>${esc(match.name||'A friend')}</h3>`+((match.wish||[]).length?`<div>Their wishlist · รายการที่อยากได้</div><ul>${match.wish.map(w=>`<li>${/^https:\/\//i.test(w.u||'')?`<a href="${esc(w.u)}" target="_blank" rel="noopener noreferrer">${esc(w.u)}</a>`:esc(w.u)}${w.n?' · '+esc(w.n):''}</li>`).join('')}</ul>`:'<div>No wishlist yet. Surprise them! · ยังไม่มีรายการ เซอร์ไพรส์เลย</div>')+`<button class="btn ghost hide-g" type="button" style="color:#fff;border-color:rgba(255,255,255,.4)">Hide · ซ่อน</button>`:`<button class="btn show-g" type="button">Reveal my match · ดูคู่ของฉัน</button>`)+`</div>`;
+ if(matches.length&&phone){
+  const links=m=>(m.wish||[]).length?`<div>Their wishlist · รายการที่อยากได้</div><ul>${m.wish.map(w=>`<li>${/^https:\/\//i.test(w.u||'')?`<a href="${esc(w.u)}" target="_blank" rel="noopener noreferrer">${esc(w.u)}</a>`:esc(w.u)}${w.n?' · '+esc(w.n):''}</li>`).join('')}</ul>`:'<div>No wishlist yet. Surprise them! · ยังไม่มีรายการ เซอร์ไพรส์เลย</div>';
+  html=`<div class="reveal"><div>${matches.length>1?'Your Secret Santa matches · คู่ซีเคร็ทซานต้าของคุณ':'Your Secret Santa match · คนที่คุณต้องซื้อของขวัญให้'}</div>`
+   +(showGift?matches.map(m=>`<div style="margin-top:12px">${m.own?'You buy for · คุณซื้อให้':esc(m.giver)+' (your +1) buys for · ผู้ติดตามของคุณซื้อให้'}<h3>${esc(m.name||'A friend')}</h3>${links(m)}</div>`).join('')
+     +`<button class="btn ghost hide-g" type="button" style="color:#fff;border-color:rgba(255,255,255,.4)">Hide · ซ่อน</button>`
+    :`<button class="btn show-g" type="button">Reveal ${matches.length>1?'matches · ดูคู่':'my match · ดูคู่ของฉัน'}</button>`)+`</div>`;
  }
  ['reveal-2','reveal-4','reveal-s'].forEach(id=>$(id).innerHTML=html);
 }
@@ -520,7 +559,7 @@ document.addEventListener('click',e=>{if(e.target.closest('.show-g')){showGift=t
 async function loadBoard(){
  try{
   const b=await rpc('apiBoard'); people=b.people||[]; cfg=b.cfg||{}; say('');
-  if(phone&&cfg.drawn&&!match){try{const r=await rpc('apiLogin',phone,pin);match=r.match||null}catch{}}
+  if(phone&&cfg.drawn&&!matches.length){try{const r=await rpc('apiLogin',phone,pin);matches=r.matches||[]}catch{}}
   renderLive(); renderReveal(); toggles();
  }catch(e){say(clean(e)+" · Retrying… กำลังลองใหม่")}
 }
@@ -542,17 +581,17 @@ function renderHost(){
  const g=H.guests||[], c=H.cfg||{};
  if(H.sheetUrl&&/^https:\/\//.test(H.sheetUrl)){$('sheet-link').href=H.sheetUrl;$('sheet-link').hidden=false}
  const yes=g.filter(x=>x.going==='yes'),may=g.filter(x=>x.going==='maybe'),no=g.filter(x=>x.going==='no');
- const heads=[...yes,...may].reduce((n,x)=>n+1+(+x.plus||0),0), santa=g.filter(x=>x.santa).length, cash=[...yes,...may].filter(x=>x.pot==='cash').length;
+ const heads=[...yes,...may].reduce((n,x)=>n+1+(+x.plus||0),0), santa=H.inDraw??g.filter(x=>x.santa).length, cash=[...yes,...may].filter(x=>x.pot==='cash').length;
  $('hstats').innerHTML=[[g.length,'responses'],[yes.length,'coming'],[may.length,'maybe'],[no.length,"can't"],[heads,'total heads'],[santa,'in Secret Santa'],[(cash*300).toLocaleString('en-US')+' THB','cash pot']].map(([n,l])=>`<div><b>${esc(n)}</b>${esc(l)}</div>`).join('');
  if(document.activeElement?.closest?.('#host .grid')==null){$('o-date').value=c.date?String(c.date):'';$('o-time').value=c.time||'18:00';$('o-venue').value=c.venue||'';$('o-budget').value=c.budget||500}
  $('o-drawstate').textContent=c.drawnAt?`Drawn ${dt(c.drawnAt)} · ${H.pairs} people matched.`:`Not drawn yet. ${santa} people in. `+(closed()?'Sign-ups are closed, ready to draw.':'Sign-ups close Fri 18 Dec, 6 pm.');
  $('o-draw').textContent=c.drawnAt?'Re-run the draw':'Run the draw';
  $('o-undo').hidden=$('o-pairs').hidden=!c.drawnAt; if(!c.drawnAt)$('pairs').innerHTML='';
  const cats=Object.fromEntries(CATS.map(x=>[x.k,x.en]));
- $('gtable').tBodies[0].innerHTML=g.length?g.map(x=>`<tr><td data-l="Name"><b>${esc(x.name)}</b>${x.plus?' +'+x.plus:''}</td><td data-l="Phone">${esc(x.phone)}${x.hasPin?'':' <small>(PIN reset)</small>'}</td><td data-l="RSVP">${esc((GO[x.going]||[''])[0])}</td><td data-l="Dates">${esc((x.dates||[]).join(', '))}</td><td data-l="Diet">${esc(x.diet)}</td><td data-l="Secret Santa">${x.santa?'In'+((x.wish||[]).length?'<br>'+x.wish.map(w=>(/^https:\/\//i.test(w.u||'')?`<a href="${esc(w.u)}" target="_blank" rel="noopener noreferrer">link</a>`:esc(w.u))+(w.n?' '+esc(w.n):'')).join('<br>'):''):'–'}</td><td data-l="Potluck">${x.pot==='cash'?'300 THB':x.pot==='dish'?esc(x.dish)+' <small>('+esc(cats[x.cat]||'')+')</small>':'–'}</td><td data-l="Updated">${esc(dt(x.updatedAt))}</td><td data-l="Actions"><button class="link" data-reset="${esc(x.phone)}" type="button">Reset PIN</button>${x.phone==='0807728317'?'':` <button class="link" data-remove="${esc(x.phone)}" data-n="${esc(x.name)}" type="button">Remove</button>`}</td></tr>`).join(''):'<tr><td colspan="9">No responses yet.</td></tr>';
+ $('gtable').tBodies[0].innerHTML=g.length?g.map(x=>`<tr><td data-l="Name"><b>${esc(x.name)}</b>${(x.guests||[]).length?'<br><small>+ '+x.guests.map(g=>esc(g.name)).join(', ')+'</small>':x.plus?' +'+x.plus:''}</td><td data-l="Phone">${esc(x.phone)}${x.hasPin?'':' <small>(PIN reset)</small>'}</td><td data-l="RSVP">${esc((GO[x.going]||[''])[0])}</td><td data-l="Dates">${esc((x.dates||[]).join(', '))}</td><td data-l="Diet">${esc(x.diet)}</td><td data-l="Secret Santa">${[x.santa?{n:x.name,w:x.wish||[]}:null,...(x.guests||[]).filter(g=>g.santa).map(g=>({n:g.name,w:g.wish||[]}))].filter(Boolean).map(o=>'<b>'+esc(o.n)+'</b>'+(o.w.length?'<br>'+o.w.map((w=>(/^https:\/\//i.test(w.u||'')?`<a href="${esc(w.u)}" target="_blank" rel="noopener noreferrer">link</a>`:esc(w.u))+(w.n?' '+esc(w.n):''))).join('<br>'):'')).join('<br>')||'–'}</td><td data-l="Potluck">${x.pot==='cash'?'300 THB':x.pot==='dish'?esc(x.dish)+' <small>('+esc(cats[x.cat]||'')+')</small>':'–'}</td><td data-l="Updated">${esc(dt(x.updatedAt))}</td><td data-l="Actions"><button class="link" data-reset="${esc(x.phone)}" type="button">Reset PIN</button>${x.phone==='0807728317'?'':` <button class="link" data-remove="${esc(x.phone)}" data-n="${esc(x.name)}" type="button">Remove</button>`}</td></tr>`).join(''):'<tr><td colspan="9">No responses yet.</td></tr>';
 }
 $('o-save').onclick=()=>hostCall('apiHostSave',{date:$('o-date').value,time:$('o-time').value,venue:$('o-venue').value.trim(),budget:+$('o-budget').value});
-$('o-draw').onclick=()=>{const n=(H.guests||[]).filter(x=>x.santa&&x.going!=='no').length;
+$('o-draw').onclick=()=>{const n=H.inDraw??0;
  if(n<3){$('o-msg').textContent='You need at least 3 people in Secret Santa.';return}
  arm('draw',(closed()?'':'Sign-ups are still open. ')+`Tap again to match ${n} people`+(H.cfg?.drawnAt?', replacing the current matches.':'.'),()=>hostCall('apiHostDraw'))};
 $('o-undo').onclick=()=>arm('undo','Tap again to remove all matches.',()=>hostCall('apiHostUndo'));
