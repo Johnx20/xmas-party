@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friends' Xmas potluck & Secret Santa</title>
+<meta name="description" content="A bilingual English and Thai invitation page for a friends' Christmas potluck and Secret Santa in Chiang Mai. Guests RSVP, vote on a party date, join Secret Santa with a wishlist of links, and pick a dish or chip in cash on a live potluck board. Festive pine green and red design with a Christmas tree and floating lanterns, like an Evite or a sign-up sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600&family=Mitr:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--pine:#0e3b2c;--red:#d7263d;--gold:#f2b134;--bg:light-dark(#ffffff,#0c1611);--ink:light-dark(#13201a,#edf3ef);--mute:light-dark(#53625a,#a7b6ad);--card:light-dark(#f1f5f2,#14221b);--line:light-dark(#d8e1db,#26382e);--field:light-dark(#ffffff,#0f1b15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mitr,"IBM Plex Sans Thai",sans-serif;font-weight:500;line-height:1.1;margin:0}
+.th{display:block;font-size:.9em;opacity:.78;font-weight:400}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--pine);color:#f4f8f5;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:40px 32px}
+.hero h1{font-size:clamp(32px,5vw,52px)}
+.hero h1 .th{font-size:.55em;margin-top:10px;opacity:.85;line-height:1.3}
+.hero p{max-width:60ch;margin:18px 0 0;color:#d6e4dc}
+.when{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{background:rgba(255,255,255,.1);border-radius:999px;padding:6px 14px;font-size:14px}
+.chip b{color:var(--gold);font-weight:600}
+.cd{margin-top:24px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.cd .n{font:500 30px/1 Mitr,sans-serif;color:var(--gold)}
+.cd small{display:block;font-size:13px;color:#c7d8ce}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;margin-top:24px}
+.hero svg{width:100%;height:auto;max-height:420px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:260px;order:-1}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.lan{animation:bob 5s ease-in-out infinite}.lan:nth-of-type(2n){animation-duration:6.5s}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <h1>Friends' Christmas Potluck &amp; Secret Santa<span class="th">ปาร์ตี้คริสต์มาสแก๊งเพื่อน · พ็อตลัค &amp; ซีเคร็ทซานต้า</span></h1>
+   <p>Chiang Mai, end of December. Bring a dish or chip in 300 THB, bring a gift, bring your people.<span class="th">เชียงใหม่ ปลายเดือนธันวาคม เอาอาหารมาแชร์หรือร่วมเงิน 300 บาท เตรียมของขวัญ แล้วมาสนุกกัน</span></p>
+   <div class="when" id="when">
+    <span class="chip">Date vote · โหวตวัน: <b>25 · 26 · 27 Dec</b></span>
+    <span class="chip">Chiang Mai · เชียงใหม่</span>
+   </div>
+   <div class="cd" aria-live="polite">
+    <div><small>Secret Santa closes in<br>ปิดรับซีเคร็ทซานต้าใน</small></div>
+    <div><span class="n" id="cd-d">–</span><small>days · วัน</small></div>
+    <div><span class="n" id="cd-h">–</span><small>hrs · ชม.</small></div>
+    <div><span class="n" id="cd-m">–</span><small>min · นาที</small></div>
+   </div>
+   <button class="cta" id="cta" type="button" style="border:0;cursor:pointer">RSVP now · ตอบรับเลย</button>
+  </div>
+  <svg viewBox="0 0 420 380" role="img" aria-label="A decorated Christmas tree with gifts, under floating lanterns">
+   <defs>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+    <symbol id="lantern" viewBox="-40 -40 80 80" overflow="visible"><circle r="38" fill="url(#glow)"/><path d="M-14-18h28l4 34h-36z" fill="#f6a93b"/><path d="M-14-18h28l-4-8h-20z" fill="#ffd98a"/><path d="M-6 16h12v4h-12z" fill="#d7263d"/><path d="M0-14v26" stroke="#e08a1e" stroke-width="2"/></symbol>
+   </defs>
+   <g fill="#fff" opacity=".5"><circle cx="30" cy="40" r="2"/><circle cx="110" cy="20" r="1.5"/><circle cx="250" cy="28" r="2"/><circle cx="395" cy="95" r="1.5"/><circle cx="90" cy="250" r="1.5"/><circle cx="380" cy="250" r="2"/><circle cx="20" cy="300" r="1.5"/></g>
+   <g class="lan"><use href="#lantern" x="25" y="50" width="70" height="70"/></g>
+   <g class="lan"><use href="#lantern" x="320" y="20" width="80" height="80"/></g>
+   <g class="lan"><use href="#lantern" x="345" y="150" width="56" height="56"/></g>
+   <g class="lan"><use href="#lantern" x="20" y="170" width="52" height="52"/></g>
+   <ellipse cx="210" cy="348" rx="175" ry="14" fill="#fff" opacity=".08"/>
+   <rect x="197" y="290" width="26" height="50" fill="#7a4a28"/>
+   <path d="M210 70 145 160h130z" fill="#38a868"/>
+   <path d="M210 115 125 222h170z" fill="#2c9257"/>
+   <path d="M210 170 105 300h210z" fill="#237a48"/>
+   <path d="M160 150q50 22 100 0M140 210q70 30 140 0M122 285q88 26 176 0" fill="none" stroke="#f2b134" stroke-width="3"/>
+   <g><circle cx="185" cy="135" r="7" fill="#d7263d"/><circle cx="240" cy="148" r="6" fill="#fff"/><circle cx="165" cy="198" r="7" fill="#f2b134"/><circle cx="230" cy="190" r="8" fill="#d7263d"/><circle cx="268" cy="214" r="6" fill="#fff"/><circle cx="145" cy="262" r="8" fill="#d7263d"/><circle cx="205" cy="250" r="7" fill="#fff"/><circle cx="262" cy="268" r="8" fill="#f2b134"/></g>
+   <path d="m210 44 7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#f2b134"/>
+   <rect x="110" y="296" width="62" height="48" rx="3" fill="#d7263d"/><path d="M137 296h8v48h-8zM110 316h62v8h-62z" fill="#f2b134"/>
+   <rect x="242" y="306" width="54" height="38" rx="3" fill="#f2b134"/><path d="M265 306h8v38h-8z" fill="#d7263d"/>
+   <rect x="300" y="320" width="40" height="24" rx="3" fill="#f4f8f5"/><path d="M316 320h7v24h-7z" fill="#d7263d"/>
+  </svg>
+ </div>
+</header>
+
+<style>
+main.wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;padding-block:36px 48px;align-items:start}
+@media(max-width:900px){main.wrap{grid-template-columns:1fr}}
+.flow{background:var(--card);border-radius:18px;padding:clamp(18px,3vw,28px);scroll-margin-top:16px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 22px;padding:0;list-style:none}
+.steps li{font-size:13px;line-height:1.3;padding-top:10px;border-top:4px solid var(--line);color:var(--mute)}
+.steps li.on{border-color:var(--red);color:var(--ink);font-weight:600}
+.steps li.ok{border-color:var(--pine)}
+:root[data-theme=dark] .steps li.ok{border-color:#38a868}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .steps li.ok{border-color:#38a868}}
+.panel h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+.panel>p{color:var(--mute);margin:0 0 18px}
+.q{margin:20px 0 8px;font-weight:600}
+.q .th{font-weight:400}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;margin:0}
+.opt span{display:flex;flex-direction:column;justify-content:center;min-height:48px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:var(--field);cursor:pointer;line-height:1.25}
+.opt span small{font-size:13px;color:var(--mute)}
+.opt input:checked+span{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.opt input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.tag{font-size:12px;font-weight:600;color:var(--red)}
+label.f{display:block;margin-top:18px;font-weight:600}
+label.f .th{font-weight:400}
+.in{width:100%;min-height:46px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--field);margin-top:6px}
+textarea.in{min-height:70px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.nav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:26px;flex-wrap:wrap}
+.btn{min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:default}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.link{background:none;border:0;color:var(--red);font-weight:600;cursor:pointer;min-height:44px;padding:0 4px}
+.msg{font-size:14px;color:var(--red);min-height:1.4em;margin:10px 0 0}
+.note{font-size:14px;color:var(--mute);margin-top:8px}
+.wl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 44px;gap:8px;margin-top:8px;align-items:center}
+.wl .in{margin:0}
+.x{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--field);cursor:pointer;font-size:20px;line-height:1}
+@media(max-width:520px){.wl{grid-template-columns:minmax(0,1fr) 44px}.wl .w-n{grid-column:1}}
+.warn{background:light-dark(#fff3d6,#3a2c0b);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.box{border:2px dashed var(--gold);border-radius:14px;padding:16px;margin-top:16px}
+.done ul{list-style:none;padding:0;margin:16px 0 0}
+.done li{padding:10px 0;border-bottom:1px solid var(--line)}
+.done li b{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.state{background:light-dark(#fde8eb,#3a1218);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:15px}
+.state:empty{display:none}
+</style>
+<main class="wrap">
+ <section class="flow" id="rsvp" aria-label="RSVP">
+  <div class="state" id="state">Loading the guest list… · กำลังโหลด…</div>
+  <div class="me" id="me" hidden><span id="me-t"></span> <button class="link" id="switch" type="button">Not you? · ไม่ใช่คุณ?</button></div>
+  <ol class="steps" id="steps" hidden>
+   <li data-s="1">1 RSVP<span class="th">ตอบรับ</span></li>
+   <li data-s="2">2 Secret Santa<span class="th">ซีเคร็ทซานต้า</span></li>
+   <li data-s="3">3 Potluck<span class="th">พ็อตลัค</span></li>
+   <li data-s="4">4 Done<span class="th">เสร็จ</span></li>
+  </ol>
+
+  <div class="panel" data-s="0">
+   <h2>Find your RSVP<span class="th">เข้าสู่ระบบด้วยเบอร์โทร</span></h2>
+   <p>Use your phone number and a 4-digit PIN. First time here? Just pick any PIN. You'll use it to come back, edit your answers and see your Secret Santa match.<span class="th">ใช้เบอร์โทรและ PIN 4 หลัก ครั้งแรกตั้ง PIN อะไรก็ได้ ใช้กลับมาแก้ไขคำตอบและดูคู่ซีเคร็ทซานต้า</span></p>
+   <div class="row2">
+    <label class="f" for="l-phone">Phone number<span class="th">เบอร์โทรศัพท์</span>
+     <input class="in" id="l-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08x xxx xxxx"></label>
+    <label class="f" for="l-pin">4-digit PIN<span class="th">PIN 4 หลัก</span>
+     <input class="in" id="l-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"></label>
+   </div>
+   <p class="note">Your number is only seen by the host, never shown on the page. · เบอร์ของคุณเห็นแค่เจ้าภาพ ไม่แสดงบนหน้านี้</p>
+   <p class="msg" id="m0" role="alert"></p>
+   <div class="nav"><span></span><button class="btn" id="l-go" type="button">Continue · ต่อไป</button></div>
+  </div>
+
+  <div class="panel" data-s="1" hidden>
+   <h2>Can you make it?<span class="th">มาร่วมปาร์ตี้ได้ไหม?</span></h2>
+   <p>Tell us who you are and which dates work. We're leaning towards Saturday the 26th.<span class="th">บอกชื่อและวันที่สะดวก ตอนนี้เอนเอียงไปทางวันเสาร์ที่ 26</span></p>
+   <label class="f" for="f-name">Your name<span class="th">ชื่อของคุณ</span>
+    <input class="in" id="f-name" autocomplete="nickname" placeholder="Nickname is fine · ชื่อเล่นก็ได้" maxlength="40"></label>
+   <div class="q">Are you coming?<span class="th">จะมาไหม?</span></div>
+   <div class="opts" role="radiogroup">
+    <label class="opt"><input type="radio" name="going" id="g-yes" value="yes"><span>Yes, count me in<small>มาแน่นอน</small></span></label>
+    <label class="opt"><input type="radio" name="going" id="g-maybe" value="maybe"><span>Maybe<small>ยังไม่แน่ใจ</small></span></label>
+    <label class="opt"><input type="radio" name="going" id="g-no" value="no"><span>Can't make it<small>มาไม่ได้</small></span></label>
+   </div>
+   <div id="date-q">
+    <div class="q">Which dates work for you?<span class="th">วันไหนสะดวกบ้าง? (เลือกได้หลายวัน)</span></div>
+    <div class="opts">
+     <label class="opt"><input type="checkbox" id="dt-25" value="25"><span>Fri 25 Dec<small>ศ. 25 ธ.ค.</small></span></label>
+     <label class="opt"><input type="checkbox" id="dt-26" value="26"><span>Sat 26 Dec <em class="tag">Host's pick</em><small>ส. 26 ธ.ค. · วันที่เจ้าภาพเลือก</small></span></label>
+     <label class="opt"><input type="checkbox" id="dt-27" value="27"><span>Sun 27 Dec<small>อา. 27 ธ.ค.</small></span></label>
+    </div>
+    <div class="row2">
+     <label class="f" for="f-plus">Bringing anyone?<span class="th">พาใครมาด้วยไหม?</span>
+      <select class="in" id="f-plus"><option value="0">Just me · มาคนเดียว</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option></select></label>
+     <label class="f" for="f-diet">Allergies or diet?<span class="th">แพ้อาหาร / ทานอาหารพิเศษ?</span>
+      <input class="in" id="f-diet" maxlength="80" placeholder="e.g. vegetarian, no peanuts"></label>
+    </div>
+   </div>
+   <p class="msg" id="m1" role="alert"></p>
+   <div class="nav"><span></span><button class="btn" id="n1" type="button">Next · ต่อไป</button></div>
+  </div>
+
+  <div class="panel" data-s="2" hidden>
+   <h2>Join Secret Santa?<span class="th">ร่วมเล่นซีเคร็ทซานต้าไหม?</span></h2>
+   <p>Everyone who joins is secretly matched with one friend to buy a gift for. Sign-ups close <b>Fri 18 Dec, 6 pm</b> so there's time to shop, then your match appears right here on this page. Suggested budget about <b class="budget">500</b> THB.<span class="th">ทุกคนที่เข้าร่วมจะถูกจับคู่แบบลับๆ กับเพื่อนหนึ่งคนเพื่อซื้อของขวัญให้ ปิดรับสมัคร <b>วันศุกร์ที่ 18 ธ.ค. เวลา 18:00 น.</b> เพื่อให้มีเวลาไปซื้อของ แล้วชื่อคู่ของคุณจะขึ้นบนหน้านี้ งบแนะนำประมาณ <b class="budget">500</b> บาท</span></p>
+   <div id="santa-open">
+    <div class="opts">
+     <label class="opt"><input type="radio" name="santa" id="s-in" value="in"><span>I'm in!<small>เข้าร่วม</small></span></label>
+     <label class="opt"><input type="radio" name="santa" id="s-out" value="out"><span>Skip this year<small>ปีนี้ขอผ่าน</small></span></label>
+    </div>
+    <div id="wish-box" hidden>
+     <div class="q">Your wishlist<span class="th">รายการของที่อยากได้</span></div>
+     <p class="note">Drop Lazada, Shopee or any links, or just write an idea. It helps your Santa pick something you'll love.<span class="th">แปะลิงก์ Lazada, Shopee หรือเว็บไหนก็ได้ หรือพิมพ์ไอเดียก็ได้ ช่วยให้ซานต้าเลือกของที่คุณชอบ</span></p>
+     <div id="wish"></div>
+     <button class="link" id="w-add" type="button">+ Add another · เพิ่มอีก</button>
+    </div>
+   </div>
+   <div class="box" id="santa-closed" hidden>
+    <b>Secret Santa sign-ups are closed.</b><span class="th">ปิดรับสมัครซีเคร็ทซานต้าแล้ว</span>
+    <div id="santa-closed-me" class="note"></div>
+   </div>
+   <div id="reveal-2"></div>
+   <p class="msg" id="m2" role="alert"></p>
+   <div class="nav"><button class="btn ghost" data-back="1" type="button">Back · ย้อนกลับ</button><button class="btn" id="n2" type="button">Next · ต่อไป</button></div>
+  </div>
+
+  <div class="panel" data-s="3" hidden>
+   <h2>What are you bringing?<span class="th">จะเอาอะไรมาร่วมปาร์ตี้?</span></h2>
+   <p>Bring a dish, or chip 300 THB into the pot. Check the board so we don't end up with five khao soi.<span class="th">เอาอาหารมาแชร์ หรือร่วมเงินกองกลาง 300 บาท ดูกระดานก่อนนะ จะได้ไม่มีข้าวซอยห้าหม้อ</span></p>
+   <div class="opts">
+    <label class="opt"><input type="radio" name="pot" id="p-dish" value="dish"><span>Bring a dish<small>เอาอาหารมาเอง</small></span></label>
+    <label class="opt"><input type="radio" name="pot" id="p-cash" value="cash"><span>Chip in 300 THB<small>ร่วมเงิน 300 บาท</small></span></label>
+   </div>
+   <div id="dish-box" hidden>
+    <div class="row2">
+     <label class="f" for="f-cat">Type<span class="th">ประเภท</span><select class="in" id="f-cat"></select></label>
+     <label class="f" for="f-dish">Dish<span class="th">ชื่อเมนู</span><input class="in" id="f-dish" maxlength="60" placeholder="e.g. Mango sticky rice"></label>
+    </div>
+    <div id="dupe"></div>
+    <div id="gaps" class="note"></div>
+   </div>
+   <div id="cash-box" class="note" hidden>The pot covers shared food and drinks. Pay on the day or by transfer, details in the group chat.<span class="th">เงินกองกลางใช้ซื้ออาหารและเครื่องดื่มส่วนรวม จ่ายหน้างานหรือโอนก็ได้ รายละเอียดในกลุ่มแชท</span></div>
+   <p class="msg" id="m3" role="alert"></p>
+   <div class="nav"><button class="btn ghost" data-back="2" type="button">Back · ย้อนกลับ</button><button class="btn" id="n3" type="button">Save · บันทึก</button></div>
+  </div>
+
+  <div class="panel done" data-s="4" hidden>
+   <h2>You're all set!<span class="th">เรียบร้อย! เจอกันที่ปาร์ตี้</span></h2>
+   <ul id="summary"></ul>
+   <div id="reveal-4"></div>
+   <div class="nav"><button class="btn ghost" data-back="1" type="button">Edit my answers · แก้ไขคำตอบ</button><a class="btn" id="cal" href="#" target="_blank" rel="noopener" hidden style="display:inline-flex;align-items:center;text-decoration:none">Add to Google Calendar</a></div>
+  </div>
+ </section>
+
+ <style>
+ .live{display:grid;gap:28px}
+ .live h2{font-size:24px;margin-bottom:12px}
+ .live h2 .th{font-size:.62em;margin-top:4px}
+ .bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+ .bar i{display:block;height:26px;border-radius:6px;background:var(--line);overflow:hidden}
+ .bar i b{display:block;height:100%;background:var(--pine);border-radius:6px;transition:width .4s}
+ :root[data-theme=dark] .bar i b{background:#38a868}
+ @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .bar i b{background:#38a868}}
+ .bar.final i b{background:var(--red)}
+ .bar .c{font:500 18px Mitr,sans-serif;text-align:end}
+ .stats{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:12px}
+ .stats div{font-size:14px;color:var(--mute)}
+ .stats b{display:block;font:500 34px/1 Mitr,sans-serif;color:var(--ink)}
+ .ppl{list-style:none;padding:0;margin:0}
+ .ppl li{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+ .ppl .who{font-weight:600}
+ .ppl .meta{font-size:14px;color:var(--mute)}
+ .pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;margin-inline-start:6px;background:var(--card)}
+ .pill.s{background:var(--red);color:#fff}
+ .cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+ .cat{background:var(--card);border-radius:12px;padding:12px 14px}
+ .cat h3{font-size:16px}
+ .cat h3 .th{font-size:13px;font-family:"IBM Plex Sans Thai",sans-serif}
+ .cat ul{list-style:none;padding:0;margin:8px 0 0;font-size:15px}
+ .cat li{padding:3px 0}
+ .cat li small{color:var(--mute)}
+ .cat .empty{color:var(--red);font-size:14px}
+ .pot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--pine);color:#f4f8f5;border-radius:12px;padding:14px 16px;margin-top:10px}
+ .pot b{font:500 26px Mitr,sans-serif;color:var(--gold)}
+ .reveal{background:var(--pine);color:#f4f8f5;border-radius:14px;padding:18px;margin-top:16px}
+ .reveal h3{font-size:22px;color:var(--gold);margin:6px 0}
+ .reveal a{color:#ffd98a;overflow-wrap:anywhere}
+ .reveal ul{padding-inline-start:18px;margin:8px 0 0}
+ .reveal .btn{margin-top:10px}
+ </style>
+ <div class="live">
+  <section aria-labelledby="h-poll">
+   <h2 id="h-poll">Date vote<span class="th">โหวตวันจัดงาน</span></h2>
+   <div id="final" class="note"></div>
+   <div id="poll"></div>
+  </section>
+  <section aria-labelledby="h-who">
+   <h2 id="h-who">Who's coming<span class="th">ใครมาบ้าง</span></h2>
+   <div class="stats" id="stats"></div>
+   <ul class="ppl" id="ppl"></ul>
+  </section>
+  <section aria-labelledby="h-pot">
+   <h2 id="h-pot">Potluck board<span class="th">กระดานพ็อตลัค</span></h2>
+   <div class="cats" id="cats"></div>
+   <div class="pot"><span>Cash pot · เงินกองกลาง<br><small id="pot-n"></small></span><b id="pot-t">0 THB</b></div>
+  </section>
+  <section aria-labelledby="h-santa">
+   <h2 id="h-santa">Secret Santa<span class="th">ซีเคร็ทซานต้า</span></h2>
+   <p id="santa-line" class="note" style="margin-top:0"></p>
+   <div id="reveal-s"></div>
+  </section>
+ </div>
+</main><style>
+.me{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:10px}
+.org{border-top:1px solid var(--line);padding-block:32px 48px}
+.org h2{font-size:28px}
+.org h3{font-size:20px;margin-top:28px}
+.org .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.org .nav{justify-content:flex-start}
+.hstats{display:flex;gap:28px;flex-wrap:wrap;margin:16px 0}
+.hstats div{font-size:14px;color:var(--mute)}
+.hstats b{display:block;font:500 30px/1 Mitr,sans-serif;color:var(--ink)}
+.tw{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);white-space:nowrap}
+td a{color:var(--red);overflow-wrap:anywhere}
+td .link{min-height:36px;font-size:14px}
+.pairs{columns:2 220px;margin:10px 0 0;padding-inline-start:18px}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-weight:600}.stack td:empty{display:none}}
+footer{background:var(--pine);color:#c7d8ce;font-size:14px;padding:20px 0}
+</style>
+<section class="org wrap" id="host" hidden aria-labelledby="h-host">
+ <h2 id="h-host">Host dashboard<span class="th">แดชบอร์ดเจ้าภาพ</span></h2>
+ <p class="note">Only you see this, after logging in with the host number and PIN. <a id="sheet-link" href="#" target="_blank" rel="noopener" hidden>Open the Google Sheet</a></p>
+ <div class="hstats" id="hstats"></div>
+ <h3>Party details</h3>
+ <div class="grid">
+  <label class="f" for="o-date">Final date<select class="in" id="o-date"><option value="">Not decided yet</option><option value="25">Fri 25 Dec</option><option value="26">Sat 26 Dec</option><option value="27">Sun 27 Dec</option></select></label>
+  <label class="f" for="o-time">Start time<input class="in" id="o-time" type="time" value="18:00"></label>
+  <label class="f" for="o-venue">Venue<input class="in" id="o-venue" maxlength="120" placeholder="Address or place name"></label>
+  <label class="f" for="o-budget">Gift budget (THB)<input class="in" id="o-budget" type="number" min="0" step="50" value="500"></label>
+ </div>
+ <div class="nav"><button class="btn" id="o-save" type="button">Save details</button></div>
+ <h3>Secret Santa draw</h3>
+ <p class="note" id="o-drawstate"></p>
+ <div class="nav"><button class="btn" id="o-draw" type="button">Run the draw</button><button class="btn ghost" id="o-undo" type="button" hidden>Undo draw</button><button class="link" id="o-pairs" type="button" hidden>Show all pairings</button></div>
+ <div id="pairs"></div>
+ <p class="msg" id="o-msg" role="status"></p>
+ <h3>All guests</h3>
+ <div class="tw"><table class="stack" id="gtable"><thead><tr><th>Name</th><th>Phone</th><th>RSVP</th><th>Dates</th><th>Diet</th><th>Secret Santa</th><th>Potluck</th><th>Updated</th><th></th></tr></thead><tbody></tbody></table></div>
+</section>
+<footer><div class="wrap">Made for friends in Chiang Mai · ทำให้เพื่อนๆ ที่เชียงใหม่</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DEADLINE=Date.parse('2026-12-18T18:00:00+07:00');
+const DATES=[{d:25,en:'Fri 25 Dec',th:'ศ. 25 ธ.ค.'},{d:26,en:'Sat 26 Dec',th:'ส. 26 ธ.ค.'},{d:27,en:'Sun 27 Dec',th:'อา. 27 ธ.ค.'}];
+const CATS=[{k:'main',en:'Mains',th:'อาหารจานหลัก'},{k:'side',en:'Sides & salads',th:'กับข้าว / สลัด'},{k:'snack',en:'Snacks',th:'ของว่าง'},{k:'dessert',en:'Desserts',th:'ของหวาน'},{k:'drinks',en:'Drinks',th:'เครื่องดื่ม'}];
+const GO={yes:['Coming','มา'],maybe:['Maybe','อาจจะมา'],no:["Can't",'ไม่มา']};
+const blank=()=>({name:'',going:'yes',dates:[26],plus:0,diet:'',santa:null,wish:[{u:'',n:''}],pot:'',cat:'main',dish:'',done:false});
+let phone='',pin='',mine=null,showGift=false;
+let people=[],cfg={},match=null,step=0,d=blank();
+const closed=()=>Date.now()>=DEADLINE;
+const coming=()=>people.filter(p=>p.name&&p.going!=='no');
+const isMe=p=>!!mine&&p.name===mine.name;
+const clean=e=>String(e&&e.message||e||'Something went wrong').replace(/^(Exception|Error):\s*/,'');
+const API_URL='https://script.google.com/macros/s/AKfycbzoUZBYNhoLzWlaNAGFJiTQKoBdBpKguw2opYmOdc8967oBUsH2x_REttZPslKq9dSHwg/exec';
+const rpc=(fn,...a)=>{
+ if(window.google?.script?.run) return new Promise((res,rej)=>google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...a));
+ return fetch(API_URL,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args:a})})
+  .then(r=>{if(!r.ok)throw new Error('Network error · เครือข่ายขัดข้อง');return r.json()})
+  .then(j=>{if(!j.ok)throw new Error(j.error);return j.data});
+};
+const say=t=>{$('state').textContent=t};
+
+$('f-cat').innerHTML=CATS.map(c=>`<option value="${c.k}">${c.en} · ${c.th}</option>`).join('');
+try{$('l-phone').value=localStorage.getItem('xmas_phone')||''}catch{}
+
+function readForm(){
+ d.name=$('f-name').value.trim();
+ d.going=document.querySelector('input[name=going]:checked')?.value||d.going;
+ d.dates=DATES.map(x=>x.d).filter(n=>$('dt-'+n).checked);
+ d.plus=+$('f-plus').value; d.diet=$('f-diet').value.trim();
+ const s=document.querySelector('input[name=santa]:checked')?.value; d.santa=s?s==='in':d.santa;
+ d.pot=document.querySelector('input[name=pot]:checked')?.value||d.pot;
+ d.cat=$('f-cat').value; d.dish=$('f-dish').value.trim();
+}
+function writeForm(){
+ $('f-name').value=d.name||'';
+ ($('g-'+d.going)||$('g-yes')).checked=true;
+ DATES.forEach(x=>$('dt-'+x.d).checked=(d.dates||[]).includes(x.d));
+ $('f-plus').value=String(d.plus||0); $('f-diet').value=d.diet||'';
+ $('s-in').checked=d.santa===true; $('s-out').checked=d.santa===false;
+ $('p-dish').checked=d.pot==='dish'; $('p-cash').checked=d.pot==='cash';
+ $('f-cat').value=d.cat||'main'; $('f-dish').value=d.dish||'';
+ drawWish(); toggles();
+}
+function drawWish(){
+ if(!d.wish?.length) d.wish=[{u:'',n:''}];
+ $('wish').innerHTML=d.wish.map((w,i)=>`<div class="wl"><input class="in w-u" data-i="${i}" id="w-u-${i}" inputmode="url" placeholder="https://lazada.co.th/…" value="${esc(w.u)}" aria-label="Link ${i+1}"><input class="in w-n" data-i="${i}" id="w-n-${i}" placeholder="Size, colour or idea · ไซซ์ สี ไอเดีย" value="${esc(w.n)}" aria-label="Note ${i+1}"><button class="x" type="button" data-rm="${i}" aria-label="Remove">×</button></div>`).join('');
+}
+$('wish').addEventListener('input',e=>{const i=+e.target.dataset.i;if(!d.wish[i])return;if(e.target.classList.contains('w-u'))d.wish[i].u=e.target.value.trim();else d.wish[i].n=e.target.value.trim()});
+$('wish').addEventListener('click',e=>{const i=e.target.dataset.rm;if(i==null)return;d.wish.splice(+i,1);drawWish()});
+$('w-add').onclick=()=>{if(d.wish.length>=6)return;d.wish.push({u:'',n:''});drawWish();$('w-u-'+(d.wish.length-1)).focus()};
+
+function toggles(){
+ readForm();
+ $('date-q').hidden=d.going==='no';
+ $('wish-box').hidden=d.santa!==true;
+ const shut=closed();
+ $('santa-open').hidden=shut; $('santa-closed').hidden=!shut;
+ $('santa-closed-me').textContent=shut?(mine?.santa?"You're in the draw. · คุณอยู่ในการจับคู่แล้ว":"You didn't join this year. · ปีนี้คุณไม่ได้เข้าร่วม"):'';
+ $('dish-box').hidden=d.pot!=='dish'; $('cash-box').hidden=d.pot!=='cash';
+ dupe();
+}
+document.addEventListener('change',e=>{if(e.target.closest('.panel:not([data-s="0"])'))toggles()});
+$('f-dish').addEventListener('input',()=>{d.dish=$('f-dish').value.trim();dupe()});
+
+const norm=s=>String(s||'').toLowerCase().replace(/[^\p{L}\p{N} ]/gu,'').trim();
+function dupe(){
+ const m=norm($('f-dish').value);
+ const hits=m.length<3?[]:coming().filter(p=>!isMe(p)&&p.pot==='dish'&&p.dish&&(norm(p.dish).includes(m)||m.includes(norm(p.dish))));
+ $('dupe').innerHTML=hits.length?`<div class="warn">Heads up, already on the board · มีคนเอามาแล้ว: ${hits.map(p=>`<b>${esc(p.dish)}</b> (${esc(p.name)})`).join(', ')}</div>`:'';
+ const have=new Set(coming().filter(p=>p.pot==='dish').map(p=>p.cat));
+ const gaps=CATS.filter(c=>!have.has(c.k));
+ $('gaps').textContent=gaps.length?'Still needed · ยังขาด: '+gaps.map(c=>c.en+' ('+c.th+')').join(', '):'';
+}
+
+function show(n){
+ step=n;
+ document.querySelectorAll('.panel').forEach(p=>p.hidden=+p.dataset.s!==n);
+ $('steps').hidden=n===0; $('me').hidden=n===0;
+ document.querySelectorAll('#steps li').forEach(li=>{const s=+li.dataset.s;li.className=s===n?'on':s<n?'ok':''});
+ if(n===4) summary();
+ renderReveal();
+}
+const flowTop=()=>$('rsvp').scrollIntoView({behavior:'smooth',block:'start'});
+$('cta').onclick=flowTop;
+document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{show(+b.dataset.back);flowTop()});
+
+/* login */
+async function login(){
+ const ph=$('l-phone').value.trim(), p=$('l-pin').value.trim();
+ $('m0').textContent='';
+ if(ph.replace(/\D/g,'').length<9){$('m0').textContent='Enter your phone number. · กรุณาใส่เบอร์โทร';return}
+ if(!/^\d{4}$/.test(p)){$('m0').textContent='PIN must be 4 digits. · PIN ต้องเป็นตัวเลข 4 หลัก';return}
+ $('l-go').disabled=true;
+ try{
+  const r=await rpc('apiLogin',ph,p);
+  phone=ph; pin=p; try{localStorage.setItem('xmas_phone',ph)}catch{}
+  isHost=!!r.isHost; if(isHost){loadHost()}else{$('host').hidden=true}
+  if(r.isNew){mine=null;match=null;d=blank();if(isHost)d.name='John'}else{mine=r.me;match=r.match||null;d={...blank(),...JSON.parse(JSON.stringify(r.me))}}
+  $('me-t').textContent=(r.isNew?'New RSVP for ':'Signed in as ')+ph+' · ';
+  writeForm(); show(mine?.done?4:1); flowTop();
+ }catch(e){$('m0').textContent=clean(e)}
+ $('l-go').disabled=false;
+}
+$('l-go').onclick=login;
+$('l-pin').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+$('switch').onclick=()=>{isHost=false;H={};$('host').hidden=true;$('pairs').innerHTML='';phone=pin='';mine=null;match=null;showGift=false;d=blank();$('l-pin').value='';writeForm();show(0)};
+
+async function save(done){
+ readForm();
+ const santa=closed()?!!mine?.santa:(d.going!=='no'&&d.santa===true);
+ const doc={name:d.name,going:d.going,dates:d.going==='no'?[]:d.dates,plus:d.plus,diet:d.diet,santa,
+  wish:santa?d.wish.filter(w=>w.u||w.n).slice(0,6):[],pot:d.going==='no'?'':d.pot,cat:d.cat,dish:d.pot==='dish'?d.dish:'',done:!!done};
+ try{const r=await rpc('apiSave',phone,pin,doc);mine=r.me;match=r.match||null;$('me-t').textContent='Signed in as '+phone+' · ';loadBoard();loadHost();return ''}
+ catch(e){return clean(e)}
+}
+async function go(btn,msg,check,next,done){
+ readForm(); const err=check(); $(msg).textContent=err||''; if(err)return;
+ $(btn).disabled=true; $(btn).dataset.t=$(btn).textContent; $(btn).textContent='Saving… · กำลังบันทึก';
+ const e=await save(done);
+ $(btn).disabled=false; $(btn).textContent=$(btn).dataset.t;
+ if(e){$(msg).textContent=e;return}
+ show(next); flowTop();
+}
+$('n1').onclick=()=>go('n1','m1',()=>!d.name?'Please add your name. · กรุณาใส่ชื่อ':d.going!=='no'&&!d.dates.length?'Pick at least one date. · เลือกอย่างน้อยหนึ่งวัน':'',d.going==='no'?4:2,d.going==='no');
+$('n2').onclick=()=>go('n2','m2',()=>!closed()&&d.santa==null?'Choose in or skip. · เลือกเข้าร่วมหรือไม่':'',3);
+$('n3').onclick=()=>go('n3','m3',()=>!d.pot?'Choose a dish or cash. · เลือกเอาอาหารหรือร่วมเงิน':d.pot==='dish'&&!d.dish?'What dish? · เมนูอะไร?':'',4,true);
+
+function dateName(n){const x=DATES.find(z=>z.d===+n);return x?x.en+' · '+x.th:''}
+function summary(){
+ const p=mine||d; const c=CATS.find(x=>x.k===p.cat);
+ const rows=[['RSVP · ตอบรับ',(GO[p.going]||[]).join(' · ')+(p.plus?` (+${p.plus})`:'')]];
+ if(p.going!=='no'){
+  rows.push(['Dates that work · วันที่สะดวก',(p.dates||[]).map(dateName).join(', ')]);
+  rows.push(['Secret Santa · ซีเคร็ทซานต้า',p.santa?`In, ${(p.wish||[]).length} wishlist item(s) · เข้าร่วม`:'Not joining · ไม่เข้าร่วม']);
+  rows.push(['Potluck · พ็อตลัค',p.pot==='cash'?'300 THB to the pot · ร่วมเงิน 300 บาท':p.pot==='dish'?`${p.dish} (${c?.en||''})`:'–']);
+ }
+ if(cfg.date) rows.unshift(['Party · วันงาน',dateName(cfg.date)+(cfg.time?', '+cfg.time:'')+(cfg.venue?', '+cfg.venue:'')]);
+ $('summary').innerHTML=rows.map(([a,b])=>`<li><b>${esc(a)}</b>${esc(b)}</li>`).join('');
+ calLink();
+}
+function calLink(){
+ const a=$('cal'); if(!cfg.date){a.hidden=true;return}
+ const [h,m]=(cfg.time||'18:00').split(':').map(Number); const pad=n=>String(n||0).padStart(2,'0');
+ const s=`202612${cfg.date}T${pad(h)}${pad(m)}00`, e=`202612${cfg.date}T${pad(Math.min(h+5,23))}${pad(m)}00`;
+ a.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent("Friends' Xmas Potluck & Secret Santa")+`&dates=${s}/${e}&ctz=Asia/Bangkok`+(cfg.venue?'&location='+encodeURIComponent(cfg.venue):'');
+ a.hidden=false;
+}
+
+function renderLive(){
+ const list=people.filter(p=>p.name).sort((a,b)=>a.t-b.t);
+ const c=coming(); const heads=c.reduce((n,p)=>n+1+(+p.plus||0),0);
+ const counts=DATES.map(x=>c.filter(p=>(p.dates||[]).includes(x.d)).length); const max=Math.max(1,c.length);
+ $('poll').innerHTML=DATES.map((x,i)=>`<div class="bar${+cfg.date===x.d?' final':''}"><span>${x.en}<span class="th">${x.th}</span></span><i><b style="width:${Math.round(counts[i]/max*100)}%"></b></i><span class="c">${counts[i]}</span></div>`).join('');
+ $('final').textContent=cfg.date?`Final date · วันจัดงาน: ${dateName(cfg.date)}${cfg.time?', '+cfg.time:''}${cfg.venue?' · '+cfg.venue:''}`:'Vote is open. The host picks the date soon. · เปิดโหวตอยู่ เจ้าภาพจะสรุปวันเร็วๆ นี้';
+ const santaN=list.filter(p=>p.santa).length;
+ $('stats').innerHTML=`<div><b>${c.filter(p=>p.going==='yes').length}</b>coming · มา</div><div><b>${c.filter(p=>p.going==='maybe').length}</b>maybe · อาจจะ</div><div><b>${heads}</b>heads incl. +1s · รวมผู้ติดตาม</div>`;
+ $('ppl').innerHTML=list.length?list.map(p=>{const ct=CATS.find(x=>x.k===p.cat);
+  const bring=p.going==='no'?'':p.pot==='cash'?'300 THB':p.pot==='dish'?esc(p.dish)+(ct?' · '+ct.en:''):'';
+  return `<li><span><span class="who">${esc(p.name)}</span>${p.plus?` <span class="pill">+${+p.plus}</span>`:''}${p.santa?'<span class="pill s">Santa</span>':''}${isMe(p)?' <span class="pill">you · คุณ</span>':''}</span><span class="meta">${(GO[p.going]||[''])[0]}${bring?' · '+bring:''}</span></li>`}).join(''):'<li class="meta">No RSVPs yet. Be the first! · ยังไม่มีใครตอบรับ มาเป็นคนแรกกัน</li>';
+ $('cats').innerHTML=CATS.map(ct=>{const ds=c.filter(p=>p.pot==='dish'&&p.cat===ct.k);
+  return `<div class="cat"><h3>${ct.en}<span class="th">${ct.th}</span></h3><ul>${ds.length?ds.map(p=>`<li>${esc(p.dish)} <small>· ${esc(p.name)}</small></li>`).join(''):'<li class="empty">Nobody yet · ยังไม่มี</li>'}</ul></div>`}).join('');
+ const cash=c.filter(p=>p.pot==='cash').length;
+ $('pot-t').textContent=(cash*300).toLocaleString('en-US')+' THB'; $('pot-n').textContent=`${cash} × 300 THB`;
+ $('santa-line').textContent=`${santaN} friend${santaN===1?'':'s'} joined · ร่วมเล่น ${santaN} คน. `+(closed()?(cfg.drawn?'Matches are out! Log in above to see yours. · จับคู่แล้ว! เข้าสู่ระบบเพื่อดูคู่ของคุณ':'Sign-ups closed, draw coming soon. · ปิดรับแล้ว รอจับคู่'):'Sign-ups close Fri 18 Dec, 6 pm. · ปิดรับ ศ. 18 ธ.ค. 18:00 น.');
+ document.querySelectorAll('.budget').forEach(b=>b.textContent=(+cfg.budget||500).toLocaleString('en-US'));
+ dupe(); if(step===4) summary();
+}
+
+function renderReveal(){
+ let html='';
+ if(match&&phone){
+  html=`<div class="reveal"><div>Your Secret Santa match · คนที่คุณต้องซื้อของขวัญให้</div>`+(showGift?`<h3>${esc(match.name||'A friend')}</h3>`+((match.wish||[]).length?`<div>Their wishlist · รายการที่อยากได้</div><ul>${match.wish.map(w=>`<li>${/^https:\/\//i.test(w.u||'')?`<a href="${esc(w.u)}" target="_blank" rel="noopener noreferrer">${esc(w.u)}</a>`:esc(w.u)}${w.n?' · '+esc(w.n):''}</li>`).join('')}</ul>`:'<div>No wishlist yet. Surprise them! · ยังไม่มีรายการ เซอร์ไพรส์เลย</div>')+`<button class="btn ghost hide-g" type="button" style="color:#fff;border-color:rgba(255,255,255,.4)">Hide · ซ่อน</button>`:`<button class="btn show-g" type="button">Reveal my match · ดูคู่ของฉัน</button>`)+`</div>`;
+ }
+ ['reveal-2','reveal-4','reveal-s'].forEach(id=>$(id).innerHTML=html);
+}
+document.addEventListener('click',e=>{if(e.target.closest('.show-g')){showGift=true;renderReveal()}else if(e.target.closest('.hide-g')){showGift=false;renderReveal()}});
+
+async function loadBoard(){
+ try{
+  const b=await rpc('apiBoard'); people=b.people||[]; cfg=b.cfg||{}; say('');
+  if(phone&&cfg.drawn&&!match){try{const r=await rpc('apiLogin',phone,pin);match=r.match||null}catch{}}
+  renderLive(); renderReveal(); toggles();
+ }catch(e){say(clean(e)+" · Retrying… กำลังลองใหม่")}
+}
+
+/* host dashboard */
+let isHost=false,armed=null,H={};
+const dt=iso=>{if(!iso)return'';const x=new Date(iso);return x.toLocaleString('en-GB',{timeZone:'Asia/Bangkok',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
+function arm(key,label,fn){
+ if(armed===key){armed=null;fn();return}
+ armed=key;$('o-msg').textContent=label;setTimeout(()=>{if(armed===key){armed=null;$('o-msg').textContent=''}},6000);
+}
+async function hostCall(fn,...a){
+ $('o-msg').textContent='Working… · กำลังดำเนินการ';
+ try{H=await rpc(fn,phone,pin,...a);renderHost();$('o-msg').textContent='Done. · เรียบร้อย';loadBoard()}catch(e){$('o-msg').textContent=clean(e)}
+}
+async function loadHost(){if(!isHost)return;try{H=await rpc('apiHost',phone,pin);renderHost()}catch(e){$('o-msg').textContent=clean(e)}}
+function renderHost(){
+ $('host').hidden=!isHost; if(!isHost)return;
+ const g=H.guests||[], c=H.cfg||{};
+ if(H.sheetUrl&&/^https:\/\//.test(H.sheetUrl)){$('sheet-link').href=H.sheetUrl;$('sheet-link').hidden=false}
+ const yes=g.filter(x=>x.going==='yes'),may=g.filter(x=>x.going==='maybe'),no=g.filter(x=>x.going==='no');
+ const heads=[...yes,...may].reduce((n,x)=>n+1+(+x.plus||0),0), santa=g.filter(x=>x.santa).length, cash=[...yes,...may].filter(x=>x.pot==='cash').length;
+ $('hstats').innerHTML=[[g.length,'responses'],[yes.length,'coming'],[may.length,'maybe'],[no.length,"can't"],[heads,'total heads'],[santa,'in Secret Santa'],[(cash*300).toLocaleString('en-US')+' THB','cash pot']].map(([n,l])=>`<div><b>${esc(n)}</b>${esc(l)}</div>`).join('');
+ if(document.activeElement?.closest?.('#host .grid')==null){$('o-date').value=c.date?String(c.date):'';$('o-time').value=c.time||'18:00';$('o-venue').value=c.venue||'';$('o-budget').value=c.budget||500}
+ $('o-drawstate').textContent=c.drawnAt?`Drawn ${dt(c.drawnAt)} · ${H.pairs} people matched.`:`Not drawn yet. ${santa} people in. `+(closed()?'Sign-ups are closed, ready to draw.':'Sign-ups close Fri 18 Dec, 6 pm.');
+ $('o-draw').textContent=c.drawnAt?'Re-run the draw':'Run the draw';
+ $('o-undo').hidden=$('o-pairs').hidden=!c.drawnAt; if(!c.drawnAt)$('pairs').innerHTML='';
+ const cats=Object.fromEntries(CATS.map(x=>[x.k,x.en]));
+ $('gtable').tBodies[0].innerHTML=g.length?g.map(x=>`<tr><td data-l="Name"><b>${esc(x.name)}</b>${x.plus?' +'+x.plus:''}</td><td data-l="Phone">${esc(x.phone)}${x.hasPin?'':' <small>(PIN reset)</small>'}</td><td data-l="RSVP">${esc((GO[x.going]||[''])[0])}</td><td data-l="Dates">${esc((x.dates||[]).join(', '))}</td><td data-l="Diet">${esc(x.diet)}</td><td data-l="Secret Santa">${x.santa?'In'+((x.wish||[]).length?'<br>'+x.wish.map(w=>(/^https:\/\//i.test(w.u||'')?`<a href="${esc(w.u)}" target="_blank" rel="noopener noreferrer">link</a>`:esc(w.u))+(w.n?' '+esc(w.n):'')).join('<br>'):''):'–'}</td><td data-l="Potluck">${x.pot==='cash'?'300 THB':x.pot==='dish'?esc(x.dish)+' <small>('+esc(cats[x.cat]||'')+')</small>':'–'}</td><td data-l="Updated">${esc(dt(x.updatedAt))}</td><td data-l="Actions"><button class="link" data-reset="${esc(x.phone)}" type="button">Reset PIN</button>${x.phone==='0807728317'?'':` <button class="link" data-remove="${esc(x.phone)}" data-n="${esc(x.name)}" type="button">Remove</button>`}</td></tr>`).join(''):'<tr><td colspan="9">No responses yet.</td></tr>';
+}
+$('o-save').onclick=()=>hostCall('apiHostSave',{date:$('o-date').value,time:$('o-time').value,venue:$('o-venue').value.trim(),budget:+$('o-budget').value});
+$('o-draw').onclick=()=>{const n=(H.guests||[]).filter(x=>x.santa&&x.going!=='no').length;
+ if(n<3){$('o-msg').textContent='You need at least 3 people in Secret Santa.';return}
+ arm('draw',(closed()?'':'Sign-ups are still open. ')+`Tap again to match ${n} people`+(H.cfg?.drawnAt?', replacing the current matches.':'.'),()=>hostCall('apiHostDraw'))};
+$('o-undo').onclick=()=>arm('undo','Tap again to remove all matches.',()=>hostCall('apiHostUndo'));
+$('o-pairs').onclick=()=>arm('pairs',"Tap again to see every pairing, including who has you. Spoiler alert!",async()=>{try{const p=await rpc('apiHostPairs',phone,pin);$('pairs').innerHTML=`<ol class="pairs">${p.map(x=>`<li>${esc(x.from)} → ${esc(x.to)}</li>`).join('')}</ol>`;$('o-msg').textContent=''}catch(e){$('o-msg').textContent=clean(e)}});
+$('gtable').addEventListener('click',e=>{
+ const r=e.target.dataset.reset, m=e.target.dataset.remove;
+ if(r) arm('r'+r,`Tap Reset PIN again to clear the PIN for ${r}. Their next login sets a new one.`,()=>hostCall('apiHostResetPin',r));
+ if(m) arm('m'+m,`Tap Remove again to delete ${e.target.dataset.n}'s RSVP. This can't be undone.`,()=>hostCall('apiHostRemove',m));
+});
+
+function tick(){
+ const ms=Math.max(0,DEADLINE-Date.now());
+ $('cd-d').textContent=Math.floor(ms/864e5); $('cd-h').textContent=Math.floor(ms/36e5)%24; $('cd-m').textContent=Math.floor(ms/6e4)%60;
+ if(ms===0&&!tick.shut){tick.shut=1;toggles();renderLive()}
+}
+tick(); setInterval(tick,30000);
+writeForm(); show(0); loadBoard();
+setInterval(()=>{if(!document.hidden){loadBoard();if(isHost&&!armed)loadHost()}},20000);
+}
+</script>
+</body>
+</html>
