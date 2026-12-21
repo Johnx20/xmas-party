@@ -48,7 +48,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
    <h1>Friends' Christmas Potluck &amp; Secret Santa<span class="th">ปาร์ตี้คริสต์มาสแก๊งเพื่อน · พ็อตลัค &amp; ซีเคร็ทซานต้า</span></h1>
    <p>Chiang Mai, end of December. Bring a dish or chip in 300 THB, bring a gift, bring your people.<span class="th">เชียงใหม่ ปลายเดือนธันวาคม เอาอาหารมาแชร์หรือร่วมเงิน 300 บาท เตรียมของขวัญ แล้วมาสนุกกัน</span></p>
    <div class="when" id="when">
-    <span class="chip">Date vote · โหวตวัน: <b>25 · 26 · 27 Dec</b></span>
+    <span class="chip" id="chip-date">Date vote · โหวตวัน: <b>25 · 26 · 27 Dec</b></span>
     <span class="chip">RSVP by · ตอบรับภายใน <b>Tue 22 Dec, 10 am</b></span>
     <span class="chip">Chiang Mai · เชียงใหม่</span>
    </div>
@@ -529,6 +529,7 @@ function renderLive(){
  const c=coming(); const heads=c.reduce((n,p)=>n+1+(+p.plus||0),0);
  const counts=DATES.map(x=>c.filter(p=>(p.dates||[]).includes(x.d)).length); const max=Math.max(1,c.length);
  $('poll').innerHTML=DATES.map((x,i)=>`<div class="bar${+cfg.date===x.d?' final':''}"><span>${x.en}<span class="th">${x.th}</span></span><i><b style="width:${Math.round(counts[i]/max*100)}%"></b></i><span class="c">${counts[i]}</span></div>`).join('');
+ if(cfg.date){$('chip-date').innerHTML='Party · วันงาน: <b>'+esc(dateName(cfg.date))+(cfg.time?', '+esc(cfg.time):'')+'</b>'}
  $('final').textContent=cfg.date?`Final date · วันจัดงาน: ${dateName(cfg.date)}${cfg.time?', '+cfg.time:''}${cfg.venue?' · '+cfg.venue:''}`:'Vote is open. The host picks the date soon. · เปิดโหวตอยู่ เจ้าภาพจะสรุปวันเร็วๆ นี้';
  const santaN=list.filter(p=>p.going!=='no').reduce((n,p)=>n+(p.santa?1:0)+(p.guests||[]).filter(g=>g.santa).length,0);
  $('stats').innerHTML=`<div><b>${c.filter(p=>p.going==='yes').length}</b>coming · มา</div><div><b>${c.filter(p=>p.going==='maybe').length}</b>maybe · อาจจะ</div><div><b>${heads}</b>heads incl. +1s · รวมผู้ติดตาม</div>`;
