@@ -46,13 +46,13 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
  <div class="wrap">
   <div>
    <h1>Friends' Christmas Potluck &amp; Secret Santa<span class="th">ปาร์ตี้คริสต์มาสแก๊งเพื่อน · พ็อตลัค &amp; ซีเคร็ทซานต้า</span></h1>
-   <p>Chiang Mai, end of December. Bring a dish or chip in 300 THB, bring a gift, bring your people.<span class="th">เชียงใหม่ ปลายเดือนธันวาคม เอาอาหารมาแชร์หรือร่วมเงิน 300 บาท เตรียมของขวัญ แล้วมาสนุกกัน</span></p>
+   <p>Chiang Mai, Sunday 27 December. Bring a dish or chip in 300 THB, bring a gift, bring your people.<span class="th">เชียงใหม่ วันอาทิตย์ที่ 27 ธันวาคม เอาอาหารมาแชร์หรือร่วมเงิน 300 บาท เตรียมของขวัญ แล้วมาสนุกกัน</span></p>
    <div class="when" id="when">
-    <span class="chip" id="chip-date">Date vote · โหวตวัน: <b>25 · 26 · 27 Dec</b></span>
-    <span class="chip">RSVP by · ตอบรับภายใน <b>Tue 22 Dec, 10 am</b></span>
+    <span class="chip" id="chip-date">Party · วันงาน: <b>Sun 27 Dec · อา. 27 ธ.ค.</b></span>
+    <span class="chip" id="chip-rsvp">RSVP · ตอบรับ: <b>Open · เปิดอยู่</b></span>
     <span class="chip">Chiang Mai · เชียงใหม่</span>
    </div>
-   <div class="cd" aria-live="polite">
+   <div class="cd" id="cd" aria-live="polite" hidden>
     <div><small>RSVP &amp; Secret Santa close in<br>ปิดรับตอบรับและซีเคร็ทซานต้าใน</small></div>
     <div><span class="n" id="cd-d">–</span><small>days · วัน</small></div>
     <div><span class="n" id="cd-h">–</span><small>hrs · ชม.</small></div>
@@ -149,7 +149,7 @@ textarea.in{min-height:70px;resize:vertical}
 
   <div class="panel" data-s="0">
    <h2>Find your RSVP<span class="th">เข้าสู่ระบบด้วยเบอร์โทร</span></h2>
-   <p>Use your phone number and a 4-digit PIN. First time here? Just pick any PIN. RSVPs close <b>Tue 22 Dec, 10 am</b>. You'll use it to come back, edit your answers and see your Secret Santa match.<span class="th">ใช้เบอร์โทรและ PIN 4 หลัก ครั้งแรกตั้ง PIN อะไรก็ได้ ใช้กลับมาแก้ไขคำตอบและดูคู่ซีเคร็ทซานต้า ปิดรับตอบรับ อ. 22 ธ.ค. 10:00 น.</span></p>
+   <p>Use your phone number and a 4-digit PIN. First time here? Just pick any PIN. You'll use it to come back, edit your answers and see your Secret Santa match.<span class="th">ใช้เบอร์โทรและ PIN 4 หลัก ครั้งแรกตั้ง PIN อะไรก็ได้ ใช้กลับมาแก้ไขคำตอบและดูคู่ซีเคร็ทซานต้า</span></p>
    <div class="row2">
     <label class="f" for="l-phone">Phone number<span class="th">เบอร์โทรศัพท์</span>
      <input class="in" id="l-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08x xxx xxxx"></label>
@@ -163,7 +163,7 @@ textarea.in{min-height:70px;resize:vertical}
 
   <div class="panel" data-s="1" hidden>
    <h2>Can you make it?<span class="th">มาร่วมปาร์ตี้ได้ไหม?</span></h2>
-   <p>Tell us who you are and which dates work. We're leaning towards Saturday the 26th.<span class="th">บอกชื่อและวันที่สะดวก ตอนนี้เอนเอียงไปทางวันเสาร์ที่ 26</span></p>
+   <p>The party is on <b>Sun 27 Dec</b>. Let us know if you're coming and who you're bringing.<span class="th">ปาร์ตี้วัน <b>อา. 27 ธ.ค.</b> บอกเราหน่อยว่ามาไหม และพาใครมาด้วย</span></p>
    <label class="f" for="f-name">Your name<span class="th">ชื่อของคุณ</span>
     <input class="in" id="f-name" autocomplete="nickname" placeholder="Nickname is fine · ชื่อเล่นก็ได้" maxlength="40"></label>
    <div class="q">Are you coming?<span class="th">จะมาไหม?</span></div>
@@ -173,12 +173,6 @@ textarea.in{min-height:70px;resize:vertical}
     <label class="opt"><input type="radio" name="going" id="g-no" value="no"><span>Can't make it<small>มาไม่ได้</small></span></label>
    </div>
    <div id="date-q">
-    <div class="q">Which dates work for you?<span class="th">วันไหนสะดวกบ้าง? (เลือกได้หลายวัน)</span></div>
-    <div class="opts">
-     <label class="opt"><input type="checkbox" id="dt-25" value="25"><span>Fri 25 Dec<small>ศ. 25 ธ.ค.</small></span></label>
-     <label class="opt"><input type="checkbox" id="dt-26" value="26"><span>Sat 26 Dec <em class="tag">Host's pick</em><small>ส. 26 ธ.ค. · วันที่เจ้าภาพเลือก</small></span></label>
-     <label class="opt"><input type="checkbox" id="dt-27" value="27"><span>Sun 27 Dec<small>อา. 27 ธ.ค.</small></span></label>
-    </div>
     <div class="row2">
      <label class="f" for="f-plus">Bringing anyone?<span class="th">พาใครมาด้วยไหม?</span>
       <select class="in" id="f-plus"><option value="0">Just me · มาคนเดียว</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3</option></select></label>
@@ -193,7 +187,7 @@ textarea.in{min-height:70px;resize:vertical}
 
   <div class="panel" data-s="2" hidden>
    <h2>Join Secret Santa?<span class="th">ร่วมเล่นซีเคร็ทซานต้าไหม?</span></h2>
-   <p>Everyone who joins is secretly matched with one friend to buy a gift for. Sign-ups close <b>Tue 22 Dec, 10 am</b> so there's time to shop, then your match appears right here on this page. Suggested budget about <b class="budget">500</b> THB.<span class="th">ทุกคนที่เข้าร่วมจะถูกจับคู่แบบลับๆ กับเพื่อนหนึ่งคนเพื่อซื้อของขวัญให้ ปิดรับสมัคร <b>วันอังคารที่ 22 ธ.ค. เวลา 10:00 น.</b> เพื่อให้มีเวลาไปซื้อของ แล้วชื่อคู่ของคุณจะขึ้นบนหน้านี้ งบแนะนำประมาณ <b class="budget">500</b> บาท</span></p>
+   <p>Everyone who joins is secretly matched with one friend to buy a gift for. Once the host runs the draw, your match appears right here on this page. Suggested budget about <b class="budget">500</b> THB.<span class="th">ทุกคนที่เข้าร่วมจะถูกจับคู่แบบลับๆ กับเพื่อนหนึ่งคนเพื่อซื้อของขวัญให้ เมื่อเจ้าภาพจับคู่แล้ว ชื่อคู่ของคุณจะขึ้นบนหน้านี้ งบแนะนำประมาณ <b class="budget">500</b> บาท</span></p>
    <div id="santa-open">
     <div class="opts" id="santa-join">
      <label class="opt"><input type="radio" name="santa" id="s-in" value="in"><span>I'm in!<small>เข้าร่วม</small></span></label>
@@ -206,7 +200,7 @@ textarea.in{min-height:70px;resize:vertical}
     </div>
    </div>
    <div class="box" id="santa-closed" hidden>
-    <b>Secret Santa sign-ups are closed.</b><span class="th">ปิดรับสมัครซีเคร็ทซานต้าแล้ว</span>
+    <b id="santa-closed-h">Secret Santa sign-ups are closed.</b><span class="th" id="santa-closed-th">ปิดรับสมัครซีเคร็ทซานต้าแล้ว</span>
     <div id="santa-closed-me" class="note"></div>
    </div>
    <div id="guest-santa"></div>
@@ -281,7 +275,7 @@ textarea.in{min-height:70px;resize:vertical}
  </style>
  <div class="live">
   <section aria-labelledby="h-poll">
-   <h2 id="h-poll">Date vote<span class="th">โหวตวันจัดงาน</span></h2>
+   <h2 id="h-poll">Party details<span class="th">รายละเอียดงาน</span></h2>
    <div id="final" class="note"></div>
    <div id="poll"></div>
   </section>
@@ -327,15 +321,17 @@ footer{background:var(--pine);color:#c7d8ce;font-size:14px;padding:20px 0}
  <div class="hstats" id="hstats"></div>
  <h3>Party details</h3>
  <div class="grid">
-  <label class="f" for="o-date">Final date<select class="in" id="o-date"><option value="">Not decided yet</option><option value="25">Fri 25 Dec</option><option value="26">Sat 26 Dec</option><option value="27">Sun 27 Dec</option></select></label>
+  
   <label class="f" for="o-time">Start time<input class="in" id="o-time" type="time" value="18:00"></label>
   <label class="f" for="o-venue">Venue<input class="in" id="o-venue" maxlength="120" placeholder="Address or place name"></label>
   <label class="f" for="o-budget">Gift budget (THB)<input class="in" id="o-budget" type="number" min="0" step="50" value="500"></label>
+  <label class="chk" for="o-rsvp" style="margin-top:18px"><input type="checkbox" id="o-rsvp"><span><b>RSVPs open</b><small>New people can sign up</small></span></label>
+  <label class="chk" for="o-santa" style="margin-top:18px"><input type="checkbox" id="o-santa"><span><b>Secret Santa sign-ups open</b><small>People can join. Anyone already matched stays locked in</small></span></label>
  </div>
  <div class="nav"><button class="btn" id="o-save" type="button">Save details</button></div>
  <h3>Secret Santa draw</h3>
  <p class="note" id="o-drawstate"></p>
- <div class="nav"><button class="btn" id="o-draw" type="button">Run the draw</button><button class="btn ghost" id="o-undo" type="button" hidden>Undo draw</button><button class="link" id="o-pairs" type="button" hidden>Show all pairings</button></div>
+ <div class="nav"><button class="btn" id="o-draw" type="button">Run the draw</button><button class="btn" id="o-late" type="button" hidden>Match late joiners</button><button class="btn ghost" id="o-undo" type="button" hidden>Undo draw</button><button class="link" id="o-pairs" type="button" hidden>Show all pairings</button></div>
  <div id="pairs"></div>
  <p class="msg" id="o-msg" role="status"></p>
  <h3>All guests</h3>
@@ -348,6 +344,7 @@ footer{background:var(--pine);color:#c7d8ce;font-size:14px;padding:20px 0}
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DEADLINE=Date.parse('2026-12-22T10:00:00+07:00');
+const PARTY_DATE=27; // locked in: Sun 27 Dec
 const DATES=[{d:25,en:'Fri 25 Dec',th:'ศ. 25 ธ.ค.'},{d:26,en:'Sat 26 Dec',th:'ส. 26 ธ.ค.'},{d:27,en:'Sun 27 Dec',th:'อา. 27 ธ.ค.'}];
 const CATS=[{k:'main',en:'Mains',th:'อาหารจานหลัก'},{k:'side',en:'Sides & salads',th:'กับข้าว / สลัด'},{k:'snack',en:'Snacks',th:'ของว่าง'},{k:'dessert',en:'Desserts',th:'ของหวาน'},{k:'drinks',en:'Drinks',th:'เครื่องดื่ม'}];
 const GO={yes:['Coming','มา'],maybe:['Maybe','อาจจะมา'],no:["Can't",'ไม่มา']};
@@ -355,7 +352,8 @@ const blank=()=>({name:'',going:'yes',dates:[26],plus:0,diet:'',santa:null,wish:
 const newGuest=()=>({name:'',santa:false,wish:[{u:'',n:''}]});
 let phone='',pin='',mine=null,showGift=false;
 let people=[],cfg={},matches=[],step=0,d=blank();
-const closed=()=>Date.now()>=DEADLINE;
+const closed=()=>cfg.santaOpen===undefined?Date.now()>=DEADLINE:!cfg.santaOpen;
+const lockedIn=()=>!!(cfg.drawn&&mine?.santa);
 const coming=()=>people.filter(p=>p.name&&p.going!=='no');
 const isMe=p=>!!mine&&p.name===mine.name;
 const clean=e=>String(e&&e.message||e||'Something went wrong').replace(/^(Exception|Error):\s*/,'');
@@ -374,7 +372,7 @@ try{$('l-phone').value=localStorage.getItem('xmas_phone')||''}catch{}
 function readForm(){
  d.name=$('f-name').value.trim();
  d.going=document.querySelector('input[name=going]:checked')?.value||d.going;
- d.dates=DATES.map(x=>x.d).filter(n=>$('dt-'+n).checked);
+ d.dates=[PARTY_DATE];
  d.plus=+$('f-plus').value; d.diet=$('f-diet').value.trim();
  d.guests=(d.guests||[]).slice(0,d.plus); while(d.guests.length<d.plus) d.guests.push(newGuest());
  const s=document.querySelector('input[name=santa]:checked')?.value; d.santa=s?s==='in':d.santa;
@@ -384,7 +382,7 @@ function readForm(){
 function writeForm(){
  $('f-name').value=d.name||'';
  ($('g-'+d.going)||$('g-yes')).checked=true;
- DATES.forEach(x=>$('dt-'+x.d).checked=(d.dates||[]).includes(x.d));
+
  $('f-plus').value=String(d.plus||0); $('f-diet').value=d.diet||'';
  $('s-in').checked=d.santa===true; $('s-out').checked=d.santa===false;
  $('p-dish').checked=d.pot==='dish'; $('p-cash').checked=d.pot==='cash';
@@ -402,7 +400,7 @@ function drawGuests(){
  const shut=closed(), no=d.going==='no', many=d.guests.length>1;
  $('guest-names').innerHTML=no?'':d.guests.map((g,i)=>`<label class="f" for="g-name-${i}">Name of your +1${many?' #'+(i+1):''}<span class="th">ชื่อผู้ติดตาม${many?'คนที่ '+(i+1):''}</span><input class="in g-name" data-i="${i}" id="g-name-${i}" maxlength="40" placeholder="Their name · ชื่อ" value="${esc(g.name)}"></label>`).join('');
  $('guest-santa').innerHTML=(no||!d.guests.length)?'':`<div class="q">Your +1s in Secret Santa<span class="th">ผู้ติดตามร่วมเล่นซีเคร็ทซานต้า</span></div>`
-  +d.guests.map((g,i)=>`<div class="gcard"><label class="chk" for="gs-${i}"><input type="checkbox" class="g-santa" data-i="${i}" id="gs-${i}"${g.santa?' checked':''}${shut?' disabled':''}><span><b>${esc(g.name||'Your +1')}</b> joins Secret Santa<small>ร่วมเล่นซีเคร็ทซานต้า</small></span></label>${g.santa?`<p class="note">${esc(g.name||'Their')}'s wishlist · รายการที่อยากได้</p>${wishRows(i)}`:''}</div>`).join('')
+  +d.guests.map((g,i)=>`<div class="gcard"><label class="chk" for="gs-${i}"><input type="checkbox" class="g-santa" data-i="${i}" id="gs-${i}"${g.santa?' checked':''}${(shut||(cfg.drawn&&mine?.guests?.[i]?.santa))?' disabled':''}><span><b>${esc(g.name||'Your +1')}</b> joins Secret Santa<small>ร่วมเล่นซีเคร็ทซานต้า</small></span></label>${g.santa?`<p class="note">${esc(g.name||'Their')}'s wishlist · รายการที่อยากได้</p>${wishRows(i)}`:''}</div>`).join('')
   +`<p class="note">You and your +1s are never matched with each other. Their matches show up when you sign in, so pass them on. · คุณกับผู้ติดตามจะไม่ถูกจับคู่กันเอง คู่ของผู้ติดตามจะแสดงตอนคุณเข้าสู่ระบบ ส่งต่อให้เขานะ</p>`;
 }
 document.addEventListener('input',e=>{
@@ -425,11 +423,13 @@ document.addEventListener('change',e=>{
 function toggles(){
  readForm();
  $('date-q').hidden=d.going==='no';
- const shut=closed();
- // After sign-ups close, joining is locked but people already in can still edit their wishlist
- $('santa-join').hidden=shut; $('santa-closed').hidden=!shut;
- $('wish-box').hidden=shut?!mine?.santa:d.santa!==true;
- $('santa-closed-me').textContent=shut?(mine?.santa?"You're in the draw. You can still update your wishlist below. · คุณอยู่ในการจับคู่แล้ว ยังแก้ไขรายการของที่อยากได้ด้านล่างได้":"You didn't join this year. · ปีนี้คุณไม่ได้เข้าร่วม"):'';
+ const shut=closed(), locked=lockedIn();
+ // Closed: nobody new joins. Locked in (already in the draw): stays in. Both can still edit their wishlist.
+ $('santa-join').hidden=shut||locked; $('santa-closed').hidden=!(shut||locked);
+ $('wish-box').hidden=(shut||locked)?!mine?.santa:d.santa!==true;
+ $('santa-closed-h').textContent=locked?"You're locked in to Secret Santa.":'Secret Santa sign-ups are closed.';
+ $('santa-closed-th').textContent=locked?'คุณอยู่ในการจับคู่ซีเคร็ทซานต้าแล้ว':'ปิดรับสมัครซีเคร็ทซานต้าแล้ว';
+ $('santa-closed-me').textContent=locked?(matches.some(m=>m.own)?'Your match is set. You can still update your wishlist below. · จับคู่แล้ว ยังแก้ไขรายการของที่อยากได้ได้':"You're in. Your match appears once the host adds late joiners to the draw. · คุณเข้าร่วมแล้ว รอเจ้าภาพจับคู่ผู้เข้าร่วมใหม่"):shut?(mine?.santa?"You're in the draw. You can still update your wishlist below. · คุณอยู่ในการจับคู่แล้ว ยังแก้ไขรายการของที่อยากได้ด้านล่างได้":"You didn't join this year. · ปีนี้คุณไม่ได้เข้าร่วม"):'';
  $('dish-box').hidden=d.pot!=='dish'; $('cash-box').hidden=d.pot!=='cash';
  dupe();
 }
@@ -482,7 +482,7 @@ $('switch').onclick=()=>{isHost=false;H={};$('host').hidden=true;$('pairs').inne
 
 async function save(done){
  readForm();
- const santa=closed()?!!mine?.santa:(d.going!=='no'&&d.santa===true);
+ const santa=(closed()||lockedIn())?!!mine?.santa:(d.going!=='no'&&d.santa===true);
  const doc={name:d.name,going:d.going,dates:d.going==='no'?[]:d.dates,plus:d.plus,diet:d.diet,santa,
   wish:santa?d.wish.filter(w=>w.u||w.n).slice(0,6):[],pot:d.going==='no'?'':d.pot,cat:d.cat,dish:d.pot==='dish'?d.dish:'',done:!!done,
   guests:d.going==='no'?[]:d.guests.slice(0,d.plus).map(g=>({name:(g.name||'').trim(),santa:!!g.santa,wish:g.santa?(g.wish||[]).filter(w=>w.u||w.n).slice(0,6):[]}))};
@@ -497,8 +497,8 @@ async function go(btn,msg,check,next,done){
  if(e){$(msg).textContent=e;return}
  show(next); flowTop();
 }
-$('n1').onclick=()=>go('n1','m1',()=>!d.name?'Please add your name. · กรุณาใส่ชื่อ':d.going!=='no'&&d.guests.some(g=>!(g.name||'').trim())?"Add your +1's name. · กรุณาใส่ชื่อผู้ติดตาม":d.going!=='no'&&!d.dates.length?'Pick at least one date. · เลือกอย่างน้อยหนึ่งวัน':'',d.going==='no'?4:2,d.going==='no');
-$('n2').onclick=()=>go('n2','m2',()=>!closed()&&d.santa==null?'Choose in or skip. · เลือกเข้าร่วมหรือไม่':'',3);
+$('n1').onclick=()=>go('n1','m1',()=>!d.name?'Please add your name. · กรุณาใส่ชื่อ':d.going!=='no'&&d.guests.some(g=>!(g.name||'').trim())?"Add your +1's name. · กรุณาใส่ชื่อผู้ติดตาม":'',d.going==='no'?4:2,d.going==='no');
+$('n2').onclick=()=>go('n2','m2',()=>!closed()&&!lockedIn()&&d.santa==null?'Choose in or skip. · เลือกเข้าร่วมหรือไม่':'',3);
 $('n3').onclick=()=>go('n3','m3',()=>!d.pot?'Choose a dish or cash. · เลือกเอาอาหารหรือร่วมเงิน':d.pot==='dish'&&!d.dish?'What dish? · เมนูอะไร?':'',4,true);
 
 function dateName(n){const x=DATES.find(z=>z.d===+n);return x?x.en+' · '+x.th:''}
@@ -506,7 +506,6 @@ function summary(){
  const p=mine||d; const c=CATS.find(x=>x.k===p.cat);
  const rows=[['RSVP · ตอบรับ',(GO[p.going]||[]).join(' · ')+(p.plus?` (+${p.plus})`:'')]];
  if(p.going!=='no'){
-  rows.push(['Dates that work · วันที่สะดวก',(p.dates||[]).map(dateName).join(', ')]);
   const gs=(p.guests||[]);
   if(gs.length) rows.push(['Your +1s · ผู้ติดตาม',gs.map(g=>g.name).join(', ')]);
   const inS=[p.santa?'You':null,...gs.filter(g=>g.santa).map(g=>g.name)].filter(Boolean);
@@ -529,9 +528,14 @@ function renderLive(){
  const list=people.filter(p=>p.name).sort((a,b)=>a.t-b.t);
  const c=coming(); const heads=c.reduce((n,p)=>n+1+(+p.plus||0),0);
  const counts=DATES.map(x=>c.filter(p=>(p.dates||[]).includes(x.d)).length); const max=Math.max(1,c.length);
- $('poll').innerHTML=DATES.map((x,i)=>`<div class="bar${+cfg.date===x.d?' final':''}"><span>${x.en}<span class="th">${x.th}</span></span><i><b style="width:${Math.round(counts[i]/max*100)}%"></b></i><span class="c">${counts[i]}</span></div>`).join('');
- if(cfg.date){$('chip-date').innerHTML='Party · วันงาน: <b>'+esc(dateName(cfg.date))+(cfg.time?', '+esc(cfg.time):'')+'</b>'}
- $('final').textContent=cfg.date?`Final date · วันจัดงาน: ${dateName(cfg.date)}${cfg.time?', '+cfg.time:''}${cfg.venue?' · '+cfg.venue:''}`:'Vote is open. The host picks the date soon. · เปิดโหวตอยู่ เจ้าภาพจะสรุปวันเร็วๆ นี้';
+const pd=[['When · เมื่อไหร่',dateName(PARTY_DATE)+(cfg.time?', '+cfg.time:'')],['Where · ที่ไหน',cfg.venue||'Chiang Mai · เชียงใหม่'],['Gift budget · งบของขวัญ',(+cfg.budget||500).toLocaleString('en-US')+' THB']];
+ $('poll').innerHTML=pd.map(([k,v])=>`<div class="bar" style="grid-template-columns:minmax(0,11em) minmax(0,1fr)"><span class="meta">${esc(k)}</span><b>${esc(v)}</b></div>`).join('');
+ void DATES.map((x,i)=>`<div class="bar${+cfg.date===x.d?' final':''}"><span>${x.en}<span class="th">${x.th}</span></span><i><b style="width:${Math.round(counts[i]/max*100)}%"></b></i><span class="c">${counts[i]}</span></div>`).join('');
+ $('chip-rsvp').innerHTML='RSVP · ตอบรับ: <b>'+(cfg.rsvpOpen===false?'Closed · ปิดแล้ว':'Open · เปิดอยู่')+'</b>';
+ $('chip-date').innerHTML='Party · วันงาน: <b>'+esc(dateName(PARTY_DATE))+(cfg.time?', '+esc(cfg.time):'')+'</b>';
+cfg.date=PARTY_DATE;
+ $('final').textContent='';
+ void (cfg.date?`Final date · วันจัดงาน: ${dateName(cfg.date)}${cfg.time?', '+cfg.time:''}${cfg.venue?' · '+cfg.venue:''}`:'');
  const santaN=list.filter(p=>p.going!=='no').reduce((n,p)=>n+(p.santa?1:0)+(p.guests||[]).filter(g=>g.santa).length,0);
  $('stats').innerHTML=`<div><b>${c.filter(p=>p.going==='yes').length}</b>coming · มา</div><div><b>${c.filter(p=>p.going==='maybe').length}</b>maybe · อาจจะ</div><div><b>${heads}</b>heads incl. +1s · รวมผู้ติดตาม</div>`;
  $('ppl').innerHTML=list.length?list.map(p=>{const ct=CATS.find(x=>x.k===p.cat);
@@ -541,7 +545,7 @@ function renderLive(){
   return `<div class="cat"><h3>${ct.en}<span class="th">${ct.th}</span></h3><ul>${ds.length?ds.map(p=>`<li>${esc(p.dish)} <small>· ${esc(p.name)}</small></li>`).join(''):'<li class="empty">Nobody yet · ยังไม่มี</li>'}</ul></div>`}).join('');
  const cash=c.filter(p=>p.pot==='cash').length;
  $('pot-t').textContent=(cash*300).toLocaleString('en-US')+' THB'; $('pot-n').textContent=`${cash} × 300 THB`;
- $('santa-line').textContent=`${santaN} friend${santaN===1?'':'s'} joined · ร่วมเล่น ${santaN} คน. `+(closed()?(cfg.drawn?'Matches are out! Log in above to see yours. · จับคู่แล้ว! เข้าสู่ระบบเพื่อดูคู่ของคุณ':'Sign-ups closed, draw coming soon. · ปิดรับแล้ว รอจับคู่'):'Sign-ups close Tue 22 Dec, 10 am. · ปิดรับ อ. 22 ธ.ค. 10:00 น.');
+ $('santa-line').textContent=`${santaN} friend${santaN===1?'':'s'} joined · ร่วมเล่น ${santaN} คน. `+(cfg.drawn?(closed()?'Matches are out! Log in above to see yours. · จับคู่แล้ว! เข้าสู่ระบบเพื่อดูคู่ของคุณ':'Matches are out, and late sign-ups are open. Late joiners get matched with each other. · จับคู่แล้ว และยังเปิดรับเพิ่ม ผู้เข้าร่วมใหม่จะจับคู่กันเอง'):(closed()?'Sign-ups closed, draw coming soon. · ปิดรับแล้ว รอจับคู่':'Sign-ups are open. · เปิดรับสมัครอยู่'));
  document.querySelectorAll('.budget').forEach(b=>b.textContent=(+cfg.budget||500).toLocaleString('en-US'));
  dupe(); if(step===4) summary();
 }
@@ -561,7 +565,7 @@ document.addEventListener('click',e=>{if(e.target.closest('.show-g')){showGift=t
 
 async function loadBoard(){
  try{
-  const b=await rpc('apiBoard'); people=b.people||[]; cfg=b.cfg||{}; say('');
+  const b=await rpc('apiBoard'); people=b.people||[]; cfg=b.cfg||{}; cfg.date=PARTY_DATE; say('');
   if(phone&&cfg.drawn&&!matches.length){try{const r=await rpc('apiLogin',phone,pin);matches=r.matches||[]}catch{}}
   renderLive(); renderReveal(); toggles();
  }catch(e){say(clean(e)+" · Retrying… กำลังลองใหม่")}
@@ -586,17 +590,19 @@ function renderHost(){
  const yes=g.filter(x=>x.going==='yes'),may=g.filter(x=>x.going==='maybe'),no=g.filter(x=>x.going==='no');
  const heads=[...yes,...may].reduce((n,x)=>n+1+(+x.plus||0),0), santa=H.inDraw??g.filter(x=>x.santa).length, cash=[...yes,...may].filter(x=>x.pot==='cash').length;
  $('hstats').innerHTML=[[g.length,'responses'],[yes.length,'coming'],[may.length,'maybe'],[no.length,"can't"],[heads,'total heads'],[santa,'in Secret Santa'],[(cash*300).toLocaleString('en-US')+' THB','cash pot']].map(([n,l])=>`<div><b>${esc(n)}</b>${esc(l)}</div>`).join('');
- if(document.activeElement?.closest?.('#host .grid')==null){$('o-date').value=c.date?String(c.date):'';$('o-time').value=c.time||'18:00';$('o-venue').value=c.venue||'';$('o-budget').value=c.budget||500}
- $('o-drawstate').textContent=c.drawnAt?`Drawn ${dt(c.drawnAt)} · ${H.pairs} people matched.`:`Not drawn yet. ${santa} people in. `+(closed()?'Sign-ups are closed, ready to draw.':'Sign-ups close Tue 22 Dec, 10 am.');
+ if(document.activeElement?.closest?.('#host .grid')==null){$('o-time').value=c.time||'18:00';$('o-venue').value=c.venue||'';$('o-rsvp').checked=!!c.rsvpOpen;$('o-santa').checked=!!c.santaOpen;$('o-budget').value=c.budget||500}
+ $('o-drawstate').textContent=c.drawnAt?`Drawn ${dt(c.drawnAt)} · ${H.pairs} people matched.`+(H.unmatched?` ${H.unmatched} late joiner${H.unmatched>1?'s':''} waiting for a match.`:''):`Not drawn yet. ${santa} people in. `+(c.santaOpen?'Sign-ups are open.':'Sign-ups are closed, ready to draw.');
+ $('o-late').hidden=!(c.drawnAt&&H.unmatched); $('o-late').textContent=`Match ${H.unmatched||0} late joiner${H.unmatched===1?'':'s'}`;
  $('o-draw').textContent=c.drawnAt?'Re-run the draw':'Run the draw';
  $('o-undo').hidden=$('o-pairs').hidden=!c.drawnAt; if(!c.drawnAt)$('pairs').innerHTML='';
  const cats=Object.fromEntries(CATS.map(x=>[x.k,x.en]));
  $('gtable').tBodies[0].innerHTML=g.length?g.map(x=>`<tr><td data-l="Name"><b>${esc(x.name)}</b>${(x.guests||[]).length?'<br><small>+ '+x.guests.map(g=>esc(g.name)).join(', ')+'</small>':x.plus?' +'+x.plus:''}</td><td data-l="Phone">${esc(x.phone)}${x.hasPin?'':' <small>(PIN reset)</small>'}</td><td data-l="RSVP">${esc((GO[x.going]||[''])[0])}</td><td data-l="Dates">${esc((x.dates||[]).join(', '))}</td><td data-l="Diet">${esc(x.diet)}</td><td data-l="Secret Santa">${[x.santa?{n:x.name,w:x.wish||[]}:null,...(x.guests||[]).filter(g=>g.santa).map(g=>({n:g.name,w:g.wish||[]}))].filter(Boolean).map(o=>'<b>'+esc(o.n)+'</b>'+(o.w.length?'<br>'+o.w.map((w=>(/^https:\/\//i.test(w.u||'')?`<a href="${esc(w.u)}" target="_blank" rel="noopener noreferrer">link</a>`:esc(w.u))+(w.n?' '+esc(w.n):''))).join('<br>'):'')).join('<br>')||'–'}</td><td data-l="Potluck">${x.pot==='cash'?'300 THB':x.pot==='dish'?esc(x.dish)+' <small>('+esc(cats[x.cat]||'')+')</small>':'–'}</td><td data-l="Updated">${esc(dt(x.updatedAt))}</td><td data-l="Actions"><button class="link" data-reset="${esc(x.phone)}" type="button">Reset PIN</button>${x.phone==='0807728317'?'':` <button class="link" data-remove="${esc(x.phone)}" data-n="${esc(x.name)}" type="button">Remove</button>`}</td></tr>`).join(''):'<tr><td colspan="9">No responses yet.</td></tr>';
 }
-$('o-save').onclick=()=>hostCall('apiHostSave',{date:$('o-date').value,time:$('o-time').value,venue:$('o-venue').value.trim(),budget:+$('o-budget').value});
+$('o-save').onclick=()=>hostCall('apiHostSave',{time:$('o-time').value,venue:$('o-venue').value.trim(),budget:+$('o-budget').value,rsvpOpen:$('o-rsvp').checked,santaOpen:$('o-santa').checked});
+$('o-late').onclick=()=>arm('late',`Tap again to match ${H.unmatched} late joiner${H.unmatched===1?'':'s'} with each other. Existing matches stay the same.`,()=>hostCall('apiHostMatchLate'));
 $('o-draw').onclick=()=>{const n=H.inDraw??0;
  if(n<3){$('o-msg').textContent='You need at least 3 people in Secret Santa.';return}
- arm('draw',(closed()?'':'Sign-ups are still open. ')+`Tap again to match ${n} people`+(H.cfg?.drawnAt?', replacing the current matches.':'.'),()=>hostCall('apiHostDraw'))};
+ arm('draw',(closed()?'':'Sign-ups are still open. ')+(H.cfg?.drawnAt?`Re-running reshuffles everyone, including locked-in matches. Tap again to re-match all ${n} people.`:`Tap again to match ${n} people.`),()=>hostCall('apiHostDraw'))};
 $('o-undo').onclick=()=>arm('undo','Tap again to remove all matches.',()=>hostCall('apiHostUndo'));
 $('o-pairs').onclick=()=>arm('pairs',"Tap again to see every pairing, including who has you. Spoiler alert!",async()=>{try{const p=await rpc('apiHostPairs',phone,pin);$('pairs').innerHTML=`<ol class="pairs">${p.map(x=>`<li>${esc(x.from)} → ${esc(x.to)}</li>`).join('')}</ol>`;$('o-msg').textContent=''}catch(e){$('o-msg').textContent=clean(e)}});
 $('gtable').addEventListener('click',e=>{
@@ -608,6 +614,7 @@ $('gtable').addEventListener('click',e=>{
 function tick(){
  const ms=Math.max(0,DEADLINE-Date.now());
  $('cd-d').textContent=Math.floor(ms/864e5); $('cd-h').textContent=Math.floor(ms/36e5)%24; $('cd-m').textContent=Math.floor(ms/6e4)%60;
+ $('cd').hidden=ms===0;
  if(ms===0&&!tick.shut){tick.shut=1;toggles();renderLive()}
 }
 tick(); setInterval(tick,30000);
