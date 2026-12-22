@@ -195,7 +195,7 @@ textarea.in{min-height:70px;resize:vertical}
    <h2>Join Secret Santa?<span class="th">ร่วมเล่นซีเคร็ทซานต้าไหม?</span></h2>
    <p>Everyone who joins is secretly matched with one friend to buy a gift for. Sign-ups close <b>Tue 22 Dec, 10 am</b> so there's time to shop, then your match appears right here on this page. Suggested budget about <b class="budget">500</b> THB.<span class="th">ทุกคนที่เข้าร่วมจะถูกจับคู่แบบลับๆ กับเพื่อนหนึ่งคนเพื่อซื้อของขวัญให้ ปิดรับสมัคร <b>วันอังคารที่ 22 ธ.ค. เวลา 10:00 น.</b> เพื่อให้มีเวลาไปซื้อของ แล้วชื่อคู่ของคุณจะขึ้นบนหน้านี้ งบแนะนำประมาณ <b class="budget">500</b> บาท</span></p>
    <div id="santa-open">
-    <div class="opts">
+    <div class="opts" id="santa-join">
      <label class="opt"><input type="radio" name="santa" id="s-in" value="in"><span>I'm in!<small>เข้าร่วม</small></span></label>
      <label class="opt"><input type="radio" name="santa" id="s-out" value="out"><span>Skip this year<small>ปีนี้ขอผ่าน</small></span></label>
     </div>
@@ -425,10 +425,11 @@ document.addEventListener('change',e=>{
 function toggles(){
  readForm();
  $('date-q').hidden=d.going==='no';
- $('wish-box').hidden=d.santa!==true;
  const shut=closed();
- $('santa-open').hidden=shut; $('santa-closed').hidden=!shut;
- $('santa-closed-me').textContent=shut?(mine?.santa?"You're in the draw. · คุณอยู่ในการจับคู่แล้ว":"You didn't join this year. · ปีนี้คุณไม่ได้เข้าร่วม"):'';
+ // After sign-ups close, joining is locked but people already in can still edit their wishlist
+ $('santa-join').hidden=shut; $('santa-closed').hidden=!shut;
+ $('wish-box').hidden=shut?!mine?.santa:d.santa!==true;
+ $('santa-closed-me').textContent=shut?(mine?.santa?"You're in the draw. You can still update your wishlist below. · คุณอยู่ในการจับคู่แล้ว ยังแก้ไขรายการของที่อยากได้ด้านล่างได้":"You didn't join this year. · ปีนี้คุณไม่ได้เข้าร่วม"):'';
  $('dish-box').hidden=d.pot!=='dish'; $('cash-box').hidden=d.pot!=='cash';
  dupe();
 }
